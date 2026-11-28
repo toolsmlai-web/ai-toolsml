@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Star, TrendingUp, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { tools, Tool } from '@/data/tools';
 
 /**
@@ -29,17 +29,14 @@ const getRelatedCategoryTools = (category: string, maxItems = 4): Tool[] => {
   
   return tools
     .filter(tool => relatedCategories.includes(tool.category.toLowerCase()))
-    .sort((a, b) => b.rating - a.rating)
     .slice(0, maxItems);
 };
 
 /**
- * Get top tools by rating across all categories
+ * Get directory entries in their canonical order
  */
-const getTopRatedTools = (maxItems = 6): Tool[] => {
-  return [...tools]
-    .sort((a, b) => b.rating * b.reviewCount - a.rating * a.reviewCount)
-    .slice(0, maxItems);
+const getDirectoryTools = (maxItems = 6): Tool[] => {
+  return tools.slice(0, maxItems);
 };
 
 interface ToolCrossLinksProps {
@@ -66,7 +63,7 @@ export const ToolCrossLinks = ({ currentCategory, className }: ToolCrossLinksPro
               You Might Also Like
             </h2>
             <p className="text-muted-foreground mt-1">
-              Popular tools from related categories
+              Browse listings from related categories
             </p>
           </div>
           <Link to="/" className="text-primary hover:underline text-sm flex items-center gap-1">
@@ -96,11 +93,7 @@ export const ToolCrossLinks = ({ currentCategory, className }: ToolCrossLinksPro
                       </span>
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1">
-                      <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                      <span className="text-xs font-medium">{tool.rating}</span>
-                    </div>
+                  <div className="flex items-center justify-end">
                     <Badge variant="secondary" className="text-xs">
                       {tool.pricing}
                     </Badge>
@@ -122,11 +115,11 @@ interface TrendingToolsProps {
 }
 
 /**
- * Trending tools section for homepage and tool pages
+ * Additional directory listings for homepage and tool pages
  * Provides strong internal linking signals
  */
 export const TrendingTools = ({ excludeToolId, maxItems = 6, className }: TrendingToolsProps) => {
-  const topTools = getTopRatedTools(maxItems + 1)
+  const directoryTools = getDirectoryTools(maxItems + 1)
     .filter(tool => tool.id !== excludeToolId)
     .slice(0, maxItems);
 
@@ -136,11 +129,11 @@ export const TrendingTools = ({ excludeToolId, maxItems = 6, className }: Trendi
         <div className="flex items-center justify-between mb-8">
           <div>
             <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
-              <TrendingUp className="w-5 h-5 text-primary" />
-              Trending AI Tools
+              <Sparkles className="w-5 h-5 text-primary" />
+              Explore AI Tools
             </h2>
             <p className="text-muted-foreground mt-1">
-              Most popular tools this week
+              More listings from the ToolsML directory
             </p>
           </div>
           <Link to="/browse" className="text-primary hover:underline text-sm flex items-center gap-1">
@@ -149,7 +142,7 @@ export const TrendingTools = ({ excludeToolId, maxItems = 6, className }: Trendi
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-          {topTools.map((tool, index) => (
+          {directoryTools.map((tool) => (
             <Link
               key={tool.id}
               to={`/tool/${tool.id}`}
@@ -158,14 +151,6 @@ export const TrendingTools = ({ excludeToolId, maxItems = 6, className }: Trendi
               <Card className="h-full transition-all duration-300 hover:shadow-lg hover:border-primary/50 hover:-translate-y-1">
                 <CardContent className="p-4 text-center">
                   <div className="relative">
-                    {index < 3 && (
-                      <Badge 
-                        variant="default" 
-                        className="absolute -top-2 -right-2 text-[10px] px-1.5 py-0.5"
-                      >
-                        #{index + 1}
-                      </Badge>
-                    )}
                     <div className="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center text-2xl text-white mx-auto mb-3 group-hover:scale-110 transition-transform">
                       {tool.icon}
                     </div>
@@ -173,10 +158,7 @@ export const TrendingTools = ({ excludeToolId, maxItems = 6, className }: Trendi
                   <h3 className="font-semibold text-foreground text-sm mb-1 group-hover:text-primary transition-colors">
                     {tool.title}
                   </h3>
-                  <div className="flex items-center justify-center gap-1">
-                    <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                    <span className="text-xs">{tool.rating}</span>
-                  </div>
+                  <Badge variant="secondary" className="text-xs">{tool.pricing}</Badge>
                 </CardContent>
               </Card>
             </Link>
@@ -260,7 +242,6 @@ export const AlternativeTools = ({ currentTool, maxItems = 4, className }: Alter
       tool.id !== currentTool.id && 
       tool.category === currentTool.category
     )
-    .sort((a, b) => b.rating - a.rating)
     .slice(0, maxItems);
 
   if (alternatives.length === 0) return null;
@@ -302,13 +283,6 @@ export const AlternativeTools = ({ currentTool, maxItems = 4, className }: Alter
                       <h3 className="font-bold text-foreground group-hover:text-primary transition-colors">
                         {tool.title}
                       </h3>
-                      <div className="flex items-center gap-1">
-                        <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                        <span className="text-xs">{tool.rating}</span>
-                        <span className="text-xs text-muted-foreground">
-                          ({tool.reviewCount.toLocaleString()})
-                        </span>
-                      </div>
                     </div>
                   </div>
                   <p className="text-sm text-muted-foreground line-clamp-2 mb-4">

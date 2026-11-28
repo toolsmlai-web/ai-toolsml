@@ -21,7 +21,7 @@ const NotFound = () => {
         <meta name="robots" content="noindex, nofollow" />
         <meta name="description" content="The page you're looking for doesn't exist." />
       </Helmet>
-      <div className="min-h-screen flex items-center justify-center bg-background">
+      <main id="main-content" tabIndex={-1} className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
           <h1 className="text-6xl font-bold text-primary mb-4">404</h1>
           <p className="text-xl text-muted-foreground mb-6">Oops! Page not found</p>
@@ -31,8 +31,8 @@ const NotFound = () => {
           >
             Return to Home
           </Link>
-        </div>
       </div>
+      </main>
     </>
   );
 };

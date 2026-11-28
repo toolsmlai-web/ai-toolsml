@@ -73,7 +73,7 @@ const AdminSitemapStatus = () => {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-background py-12">
+      <main id="main-content" tabIndex={-1} className="min-h-screen bg-background py-12">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div>
             <h1 className="text-3xl font-bold">Sitemap Status</h1>

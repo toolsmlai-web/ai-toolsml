@@ -1,7 +1,7 @@
 import { useSearchParams } from 'react-router-dom';
 import { useCallback } from 'react';
 
-export type SortOption = 'name' | 'rating' | 'category' | 'pricing' | 'popularity';
+export type SortOption = 'name' | 'category' | 'pricing';
 export type PriceRange = 'free' | 'freemium' | 'paid' | 'enterprise';
 
 export const useUrlState = () => {
@@ -9,7 +9,10 @@ export const useUrlState = () => {
 
   const search = searchParams.get('q') || '';
   const category = searchParams.get('category') || '';
-  const sort = (searchParams.get('sort') as SortOption) || 'name';
+  const requestedSort = searchParams.get('sort');
+  const sort: SortOption = requestedSort === 'category' || requestedSort === 'pricing'
+    ? requestedSort
+    : 'name';
   const page = parseInt(searchParams.get('page') || '1', 10);
   const priceRange = searchParams.get('price') as PriceRange | '';
   const features = searchParams.get('features')?.split(',').filter(Boolean) || [];

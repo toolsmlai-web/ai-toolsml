@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Tool, tools as allToolsData } from '@/data/tools';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { ArrowRight, TrendingUp, Sparkles, Star, Clock, Tag } from 'lucide-react';
+import { ArrowRight, TrendingUp, Sparkles, Tag } from 'lucide-react';
 
 // Get all unique categories from tools
 const getAllCategories = () => {
@@ -265,7 +265,7 @@ export const PopularTags = ({ tags, maxItems = 15, className }: PopularTagsProps
 
 /**
  * Featured Tools Quick Links
- * Top tools with quick navigation
+ * Directory tools with quick navigation
  */
 interface FeaturedToolsLinksProps {
   maxItems?: number;
@@ -273,15 +273,12 @@ interface FeaturedToolsLinksProps {
 }
 
 export const FeaturedToolsLinks = ({ maxItems = 8, className }: FeaturedToolsLinksProps) => {
-  const topTools = [...allToolsData]
-    .sort((a, b) => b.rating - a.rating)
-    .slice(0, maxItems);
+  const topTools = allToolsData.slice(0, maxItems);
 
   return (
     <div className={className}>
       <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-        <Star className="h-5 w-5 fill-yellow-400 text-yellow-400" />
-        Top Rated Tools
+        Tools in the Directory
       </h3>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {topTools.map((tool) => (
@@ -293,7 +290,6 @@ export const FeaturedToolsLinks = ({ maxItems = 8, className }: FeaturedToolsLin
             <span className="text-xl">{tool.icon}</span>
             <div className="overflow-hidden">
               <p className="text-sm font-medium truncate group-hover:text-primary transition-colors">{tool.title}</p>
-              <p className="text-xs text-muted-foreground">★ {tool.rating}</p>
             </div>
           </Link>
         ))}
@@ -306,16 +302,12 @@ export const FeaturedToolsLinks = ({ maxItems = 8, className }: FeaturedToolsLin
  * Recent/New Tools Links
  */
 export const RecentToolsLinks = ({ maxItems = 6, className }: { maxItems?: number; className?: string }) => {
-  // Get tools sorted by "newest" (using founded date as proxy)
-  const recentTools = [...allToolsData]
-    .sort((a, b) => parseInt(b.founded) - parseInt(a.founded))
-    .slice(0, maxItems);
+  const recentTools = allToolsData.slice(0, maxItems);
 
   return (
     <div className={className}>
       <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-        <Clock className="h-5 w-5" />
-        Recently Added
+        More Directory Tools
       </h3>
       <ul className="space-y-2">
         {recentTools.map((tool) => (
@@ -341,7 +333,7 @@ export const RecentToolsLinks = ({ maxItems = 6, className }: { maxItems?: numbe
  */
 export const QuickNavigation = ({ className }: { className?: string }) => {
   const categories = getAllCategories();
-  const topTools = [...allToolsData].sort((a, b) => b.rating - a.rating).slice(0, 6);
+  const topTools = allToolsData.slice(0, 6);
   const popularTags = getPopularTagsData().slice(0, 8);
 
   return (
@@ -373,11 +365,11 @@ export const QuickNavigation = ({ className }: { className?: string }) => {
           </ul>
         </div>
 
-        {/* Top Tools */}
+        {/* Directory Tools */}
         <div>
           <h4 className="font-semibold text-foreground mb-4 flex items-center gap-2">
-            <Star className="h-4 w-4" />
-            Top Tools
+            <Sparkles className="h-4 w-4" />
+            Tools in the Directory
           </h4>
           <ul className="space-y-2">
             {topTools.map((tool) => (
@@ -439,7 +431,7 @@ export const QuickNavigation = ({ className }: { className?: string }) => {
  */
 export const FooterNavLinks = () => {
   const categories = getAllCategories();
-  const topTools = [...allToolsData].sort((a, b) => b.rating - a.rating).slice(0, 6);
+  const topTools = allToolsData.slice(0, 6);
 
   const footerSections = [
     {
@@ -450,7 +442,7 @@ export const FooterNavLinks = () => {
       }))
     },
     {
-      title: 'Top Tools',
+      title: 'Tools in the Directory',
       links: topTools.map(tool => ({
         label: tool.title,
         href: `/tool/${tool.id}`
@@ -530,7 +522,7 @@ export const ContextualCTA = ({ context, currentCategory, className }: Contextua
     },
     'homepage': {
       title: 'Stay Updated with AI Tools',
-      description: 'Get weekly updates on the latest AI tools and trends',
+      description: 'Get updates on AI tools and trends',
       link: '/blog',
       secondary: { label: 'Compare Tools', link: '/compare' }
     },
@@ -614,9 +606,6 @@ export const ToolsByCategoryPreview = ({ className }: { className?: string }) =>
                       >
                         <span>{tool.icon}</span>
                         <span>{tool.title}</span>
-                        <Badge variant="secondary" className="text-xs ml-auto">
-                          ★ {tool.rating}
-                        </Badge>
                       </Link>
                     </li>
                   ))}
@@ -682,7 +671,7 @@ export const AllToolsLinksSection = ({ className }: { className?: string }) => {
         {/* All Tools by Category */}
         <div>
           <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-            <Star className="h-5 w-5" />
+            <Sparkles className="h-5 w-5" />
             Complete AI Tools Directory
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

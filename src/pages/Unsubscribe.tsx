@@ -76,7 +76,7 @@ const Unsubscribe = () => {
     <>
       <SEOHelmet
         title="Unsubscribe from Newsletter | ToolsML"
-        description="Unsubscribe from ToolsML newsletter. Manage your email preferences and stop receiving our weekly AI tools updates."
+        description="Unsubscribe from ToolsML newsletter or manage your email preferences."
         keywords="unsubscribe, newsletter, email preferences, ToolsML"
         url="/unsubscribe"
       />
@@ -84,7 +84,7 @@ const Unsubscribe = () => {
       <div className="min-h-screen bg-background">
         <Header />
         
-        <main className="py-20">
+        <main id="main-content" tabIndex={-1} className="py-20">
           <div className="max-w-md mx-auto px-4 sm:px-6 lg:px-8">
             <Card className="shadow-lg">
               <CardHeader className="text-center">
@@ -105,7 +105,7 @@ const Unsubscribe = () => {
                     </div>
                     <CardTitle className="text-2xl">Unsubscribe from Newsletter</CardTitle>
                     <CardDescription>
-                      Enter your email address to unsubscribe from our weekly AI tools newsletter.
+                      Enter your email address to unsubscribe from ToolsML email updates.
                     </CardDescription>
                   </>
                 )}

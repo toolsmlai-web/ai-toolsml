@@ -1,18 +1,11 @@
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Clock, ExternalLink } from "lucide-react";
+import { Search, ExternalLink } from "lucide-react";
 import { tools } from "@/data/tools";
-import { format, subDays } from "date-fns";
 
 const RecentlyAdded = () => {
-  // Get 6 recent tools (simulating recent additions)
-  const recentTools = tools
-    .slice(0, 6)
-    .map((tool, index) => ({
-      ...tool,
-      addedDate: subDays(new Date(), index * 2) // Simulate different added dates
-    }));
+  const featuredTools = tools.slice(0, 6);
 
   const getPricingColor = (pricing: string) => {
     switch (pricing) {
@@ -29,33 +22,33 @@ const RecentlyAdded = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-3">
-            <Clock className="w-6 h-6 text-primary" />
+            <Search className="w-6 h-6 text-primary" aria-hidden="true" />
             <div>
               <h2 className="text-2xl md:text-3xl font-bold text-foreground">
-                Recently Added
+                Explore the Directory
               </h2>
               <p className="text-muted-foreground">
-                Latest AI tools added to our curated directory
+                A selection of tools from our directory
               </p>
             </div>
           </div>
           
           <Link
-            to="/updates"
+            to="/browse"
             className="text-primary hover:underline font-medium hidden sm:block"
           >
-            See all updates →
+            Browse all tools →
           </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {recentTools.map((tool) => (
+          {featuredTools.map((tool) => (
             <Card key={tool.id} className="group hover:shadow-card-hover transition-all duration-300">
               <CardContent className="p-6">
                 <div className="flex items-start justify-between mb-3">
                   <div className="text-2xl">{tool.icon}</div>
-                  <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
-                    New
+                  <Badge variant="outline" className="text-xs">
+                    {tool.category}
                   </Badge>
                 </div>
                 
@@ -71,9 +64,6 @@ const RecentlyAdded = () => {
                   <Badge className={getPricingColor(tool.pricing)}>
                     {tool.pricing}
                   </Badge>
-                  <span className="text-xs text-muted-foreground">
-                    Added {format(tool.addedDate, 'MMM d, yyyy')}
-                  </span>
                 </div>
 
                 <div className="flex items-center justify-between">
@@ -100,10 +90,10 @@ const RecentlyAdded = () => {
 
         <div className="text-center mt-6 sm:hidden">
           <Link
-            to="/updates"
+            to="/browse"
             className="text-primary hover:underline font-medium"
           >
-            See all updates →
+            Browse all tools →
           </Link>
         </div>
       </div>

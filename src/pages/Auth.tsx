@@ -205,10 +205,10 @@ export default function Auth() {
     <>
       <SEO 
         title="Sign In | AI Tools ML"
-        description="Sign in to access premium AI tool insights, analytics, and exclusive content."
+        description="Sign in to manage your ToolsML account."
       />
       
-      <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+      <main id="main-content" tabIndex={-1} className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             <CardTitle className="text-2xl font-bold">Welcome to AI Tools ML</CardTitle>
@@ -365,7 +365,7 @@ export default function Auth() {
             </div>
           </CardContent>
         </Card>
-      </div>
+      </main>
     </>
   );
 }

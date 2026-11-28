@@ -39,12 +39,13 @@ const Pagination = ({ currentPage, totalPages, onPageChange }: PaginationProps) 
   const visiblePages = getVisiblePages();
 
   return (
-    <div className="flex items-center justify-center gap-2 mt-12">
+    <nav aria-label="Pagination" className="flex items-center justify-center gap-2 mt-12">
       <Button
         variant="outline"
         size="sm"
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
+        aria-label="Go to previous page"
         className="gap-1"
       >
         <ChevronLeft className="w-4 h-4" />
@@ -55,12 +56,14 @@ const Pagination = ({ currentPage, totalPages, onPageChange }: PaginationProps) 
         {visiblePages.map((page, index) => (
           <div key={index}>
             {page === '...' ? (
-              <span className="px-3 py-2 text-muted-foreground">...</span>
+              <span aria-hidden="true" className="px-3 py-2 text-muted-foreground">...</span>
             ) : (
               <Button
                 variant={page === currentPage ? "default" : "ghost"}
                 size="sm"
-                onClick={() => onPageChange(page as number)}
+                onClick={() => typeof page === 'number' && onPageChange(page)}
+                aria-label={`Go to page ${page}`}
+                aria-current={page === currentPage ? "page" : undefined}
                 className={page === currentPage ? "btn-gradient" : ""}
               >
                 {page}
@@ -75,12 +78,13 @@ const Pagination = ({ currentPage, totalPages, onPageChange }: PaginationProps) 
         size="sm"
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
+        aria-label="Go to next page"
         className="gap-1"
       >
         Next
         <ChevronRight className="w-4 h-4" />
       </Button>
-    </div>
+    </nav>
   );
 };
 

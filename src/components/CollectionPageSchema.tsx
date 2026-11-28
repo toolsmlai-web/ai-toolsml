@@ -21,7 +21,7 @@ const CollectionPageSchema = ({
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": `Best ${categoryName} AI Tools 2025`,
+    "name": `AI ${categoryName} Tools`,
     "description": description,
     "url": `https://toolsml.com/category/${category}`,
     "inLanguage": "en-US",
@@ -55,8 +55,8 @@ const CollectionPageSchema = ({
     },
     "mainEntity": {
       "@type": "ItemList",
-      "name": `Top ${categoryName} AI Tools`,
-      "description": `Curated list of the best ${categoryName} AI tools`,
+      "name": `AI ${categoryName} Tools`,
+      "description": `Tools listed in the ${categoryName} category`,
       "numberOfItems": tools.length,
       "itemListElement": tools.slice(0, 20).map((tool, index) => ({
         "@type": "ListItem",
@@ -69,24 +69,12 @@ const CollectionPageSchema = ({
           "url": `https://toolsml.com/tool/${tool.id}`,
           "applicationCategory": categoryName,
           "operatingSystem": "Web",
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": tool.rating.toString(),
-            "reviewCount": tool.reviewCount.toString(),
-            "bestRating": "5",
-            "worstRating": "1"
-          },
-          "offers": {
-            "@type": "Offer",
-            "price": tool.pricing === 'Free' ? "0" : null,
-            "priceCurrency": "USD"
-          }
         }
       }))
     },
     "about": {
       "@type": "Thing",
-      "name": `${categoryName} AI Tools`,
+      "name": `AI ${categoryName} Tools`,
       "description": `Collection of AI-powered ${categoryName} tools`
     }
   };

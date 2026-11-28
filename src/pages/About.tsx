@@ -4,19 +4,32 @@ import AdvancedSEO from '@/components/AdvancedSEO';
 import Breadcrumb from '@/components/Breadcrumb';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
+import { getPopulatedCategories } from '@/lib/category-presentation';
+import { tools } from '@/data/tools';
 
 const About = () => {
+  const categories = getPopulatedCategories();
+  const directoryStats = [
+    { value: tools.length, label: 'Tools Listed' },
+    { value: categories.length, label: 'Active Categories' },
+    {
+      value: tools.filter((tool) => tool.pricing === 'Free' || tool.pricing === 'Freemium').length,
+      label: 'Free or Freemium Tools',
+    },
+    { value: new Set(tools.flatMap((tool) => tool.tags)).size, label: 'Searchable Tags' },
+  ];
+
   return (
     <div className="min-h-screen">
       <AdvancedSEO 
         title="About ToolsML - AI Tool Discovery Platform"
-        description="Learn about ToolsML, the leading platform for discovering and comparing AI tools. Our mission is to help you find the perfect AI solutions for your needs with curated, weekly-updated listings."
+        description="Learn about ToolsML, a curated directory for discovering and comparing AI tools."
         url="/about"
         pageType="homepage"
       />
       <Header />
       
-      <main className="pt-20">
+      <main id="main-content" tabIndex={-1} className="pt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <Breadcrumb items={[{ label: 'About ToolsML' }]} />
         </div>
@@ -38,47 +51,34 @@ const About = () => {
               <div className="search-container mb-12">
                 <h2 className="text-3xl font-bold text-foreground mb-6">Our Mission</h2>
                 <p className="text-muted-foreground text-lg leading-relaxed mb-6">
-                  ToolsML is an independent, human-curated directory of artificial intelligence
-                  tools, launched in 2024 to help professionals, creators, developers, and small
-                  businesses cut through the noise of a market that adds dozens of new AI products
-                  every week. We believe AI should be accessible, well-documented, and easy to
-                  compare — without sponsored rankings, paid placement, or marketing fluff
-                  disguised as reviews. Every tool in our directory is evaluated by a real person,
-                  not an automated scraper, and our listings are refreshed weekly so pricing,
-                  features, and screenshots stay accurate.
+                  ToolsML is a directory of artificial intelligence tools organized by category.
+                  Listings include descriptions, features, and pricing-model information where
+                  available. Product details and prices may change, so verify them with the
+                  provider before making a decision.
                 </p>
                 <p className="text-muted-foreground text-lg leading-relaxed">
-                  Today ToolsML tracks more than 1,000 AI tools across writing, design, video,
-                  coding, marketing, productivity, audio, research, and more. We publish detailed
-                  comparisons, pricing breakdowns, and use-case guides so you can decide in
-                  minutes — not weeks — which tool actually fits your workflow.
+                  ToolsML currently lists {tools.length} AI tools across {categories.length}{' '}
+                  categories. Browse the directory to compare available descriptions, features,
+                  and pricing details, and contact us if you spot information that needs updating.
                 </p>
               </div>
 
               <div className="search-container mb-12">
-                <h2 className="text-3xl font-bold text-foreground mb-6">How We Curate Tools</h2>
+                <h2 className="text-3xl font-bold text-foreground mb-6">Listing Information</h2>
                 <p className="text-muted-foreground text-lg leading-relaxed mb-4">
-                  Our editorial process is intentionally hands-on. Every submission — whether
-                  from a vendor, a community member, or our own research — is reviewed against
-                  four criteria before it ever appears on the site:
+                  ToolsML organizes information about AI products to make listings easier to
+                  browse and compare. We do not independently verify every provider claim,
+                  feature, or price; use the linked provider website as the source for current
+                  product information.
                 </p>
-                <ul className="text-muted-foreground text-lg leading-relaxed list-disc pl-6 space-y-2">
-                  <li><strong>Real product, real users.</strong> The tool must be live, working, and have actual customers — no vaporware or pre-launch landing pages.</li>
-                  <li><strong>Clear AI value.</strong> The product must use machine learning or generative AI in a meaningful way, not just as a marketing label.</li>
-                  <li><strong>Transparent pricing.</strong> We require a published pricing page (free, freemium, or paid) so visitors aren't surprised at checkout.</li>
-                  <li><strong>Hands-on verification.</strong> An editor signs up, tests the core workflow, and writes the summary, pros, and cons in their own words.</li>
-                </ul>
               </div>
 
               <div className="search-container mb-12">
-                <h2 className="text-3xl font-bold text-foreground mb-6">Independent and Reader-Funded</h2>
+                <h2 className="text-3xl font-bold text-foreground mb-6">Affiliate Disclosure</h2>
                 <p className="text-muted-foreground text-lg leading-relaxed">
-                  ToolsML is not owned by any AI vendor and does not accept payment for higher
-                  rankings, "featured" badges, or favorable reviews. Some links are affiliate
-                  links, which means we may earn a small commission if you sign up for a paid plan
-                  after clicking through — this never affects which tools we list, where they
-                  rank, or what we write about them. Vendors can submit their tool for free and
-                  request corrections at any time, but editorial decisions stay with our team.
+                  Some links may be affiliate links. If you purchase through one, ToolsML may earn
+                  a commission at no additional cost to you. Verify product claims, pricing, and
+                  terms directly with the provider.
                 </p>
               </div>
 
@@ -96,8 +96,8 @@ const About = () => {
                   <div className="text-4xl mb-4">🔍</div>
                   <h3 className="text-xl font-bold text-foreground mb-3">What We Do</h3>
                   <p className="text-muted-foreground">
-                    We thoroughly test and review AI tools, providing honest insights about 
-                    features, pricing, and real-world performance.
+                    We organize tool listings by category and provide available descriptions,
+                    features, pricing models, and provider links.
                   </p>
                 </div>
 
@@ -105,8 +105,8 @@ const About = () => {
                   <div className="text-4xl mb-4">🌟</div>
                   <h3 className="text-xl font-bold text-foreground mb-3">Our Values</h3>
                   <p className="text-muted-foreground">
-                    Transparency, accuracy, and user-first approach guide everything we do. 
-                    No sponsored rankings, just honest recommendations.
+                    We aim to present directory information clearly and direct visitors to
+                    providers for current product details.
                   </p>
                 </div>
 
@@ -147,22 +147,12 @@ const About = () => {
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="text-3xl font-bold text-white mb-12">By the Numbers</h2>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-              <div>
-                <div className="stat-number">1000+</div>
-                <div className="stat-label">Tools Reviewed</div>
-              </div>
-              <div>
-                <div className="stat-number">50K+</div>
-                <div className="stat-label">Monthly Users</div>
-              </div>
-              <div>
-                <div className="stat-number">25+</div>
-                <div className="stat-label">Categories</div>
-              </div>
-              <div>
-                <div className="stat-number">99%</div>
-                <div className="stat-label">User Satisfaction</div>
-              </div>
+              {directoryStats.map((stat) => (
+                <div key={stat.label}>
+                  <div className="stat-number">{stat.value}</div>
+                  <div className="stat-label">{stat.label}</div>
+                </div>
+              ))}
             </div>
           </div>
         </section>

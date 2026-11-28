@@ -7,7 +7,7 @@ import Breadcrumb from '@/components/Breadcrumb';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
-import { CheckCircle, XCircle, Star, ExternalLink } from 'lucide-react';
+import { CheckCircle, XCircle, ExternalLink } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 const ToolComparison = () => {
@@ -21,7 +21,7 @@ const ToolComparison = () => {
     return (
       <div className="min-h-screen">
         <Header />
-        <main className="pt-20">
+        <main id="main-content" tabIndex={-1} className="pt-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
             <h1 className="text-3xl font-bold text-foreground mb-4">
               Select Tools to Compare
@@ -50,7 +50,6 @@ const ToolComparison = () => {
   const comparisonCategories = [
     { key: 'pricing', label: 'Pricing' },
     { key: 'category', label: 'Category' },
-    { key: 'rating', label: 'Rating' },
     { key: 'company', label: 'Company' },
     { key: 'founded', label: 'Founded' },
     { key: 'teamSize', label: 'Team Size' },
@@ -70,12 +69,7 @@ const ToolComparison = () => {
         "@type": "SoftwareApplication",
         "name": tool.title,
         "applicationCategory": "AI Tool",
-        "operatingSystem": "Web",
-        "offers": {
-          "@type": "Offer",
-          "price": tool.pricing.split(' ')[0],
-          "priceCurrency": "USD"
-        }
+        "operatingSystem": "Web"
       }))
     }
   };
@@ -90,7 +84,7 @@ const ToolComparison = () => {
       />
       <Header />
       
-      <main className="pt-20">
+      <main id="main-content" tabIndex={-1} className="pt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <Breadcrumb items={[
             { label: 'Compare', href: '/compare' },
@@ -113,10 +107,6 @@ const ToolComparison = () => {
                 <div className="text-4xl mb-4">{tool.icon}</div>
                 <h3 className="text-2xl font-bold text-foreground mb-2">{tool.title}</h3>
                 <p className="text-muted-foreground mb-4">{tool.description}</p>
-                <div className="flex items-center justify-center gap-2 mb-4">
-                  <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                  <span className="font-semibold">{tool.rating}</span>
-                </div>
                 <Button 
                   onClick={() => handleVisitTool(tool.title, tool.website)}
                   className="w-full gap-2"
@@ -130,7 +120,12 @@ const ToolComparison = () => {
 
           {/* Comparison Table */}
           <Card className="overflow-hidden">
-            <div className="overflow-x-auto">
+            <div
+              className="overflow-x-auto focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              role="region"
+              aria-label={`Comparison of ${tools.map(tool => tool.title).join(', ')}`}
+              tabIndex={0}
+            >
               <table className="w-full">
                 <thead className="bg-muted/50">
                   <tr>
@@ -180,13 +175,7 @@ const ToolComparison = () => {
                               ))}
                             </div>
                           )}
-                          {category.key === 'rating' && (
-                            <div className="flex items-center gap-2">
-                              <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                              <span className="font-semibold">{tool.rating}</span>
-                            </div>
-                          )}
-                          {!['features', 'integrations', 'useCases', 'rating', 'priceInfo'].includes(category.key) && (
+                          {!['features', 'integrations', 'useCases', 'priceInfo'].includes(category.key) && (
                             <span>{String(tool[category.key as keyof typeof tool] || 'N/A')}</span>
                           )}
                         </td>

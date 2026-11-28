@@ -83,18 +83,19 @@ const ToolCard = ({ tool, onVisit }: ToolCardProps) => {
       </p>
       
       <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-4 sm:mb-6">
-        {tool.tags.slice(0, 3).map((tag, index) => (
-          <Badge 
-            key={index} 
-            variant="secondary" 
-            className="text-xs px-2 py-1 cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
-            onClick={(e) => {
-              e.preventDefault();
-              window.location.href = `/tag/${encodeURIComponent(tag)}`;
-            }}
+        {tool.tags.slice(0, 3).map((tag) => (
+          <Link
+            key={tag}
+            to={`/tag/${encodeURIComponent(tag)}`}
+            aria-label={`Browse tools tagged ${tag}`}
           >
-            {tag}
-          </Badge>
+            <Badge
+              variant="secondary"
+              className="text-xs px-2 py-1 cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
+            >
+              {tag}
+            </Badge>
+          </Link>
         ))}
         {tool.tags.length > 3 && (
           <Badge variant="outline" className="text-xs px-2 py-1">

@@ -25,13 +25,17 @@ export const ToolComparison = ({ currentTool, alternatives }: ComparisonProps) =
           Compare {currentTool.title} with Alternatives
         </h2>
         <p className="text-muted-foreground text-lg">
-          See how {currentTool.title} stacks up against other popular {currentTool.category} tools. 
-          Compare features, pricing, and ratings to make the best choice for your needs.
+          Compare listed features, pricing information, and provider details for {currentTool.title} and other {currentTool.category} tools.
         </p>
       </div>
 
       {/* Comparison Table */}
-      <div className="overflow-x-auto">
+      <div
+        className="overflow-x-auto focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        role="region"
+        aria-label={`Comparison of ${allTools.map(tool => tool.title).join(', ')}`}
+        tabIndex={0}
+      >
         <div className="min-w-[800px]">
           <div className="grid gap-4 mb-6" style={{ gridTemplateColumns: `200px repeat(${allTools.length}, 1fr)` }}>
             {/* Header Row */}
@@ -48,13 +52,6 @@ export const ToolComparison = ({ currentTool, alternatives }: ComparisonProps) =
                     {index === 0 && (
                       <Badge variant="default" className="bg-primary">Current</Badge>
                     )}
-                  </div>
-                  <div className="flex items-center gap-1 mt-2">
-                    <span className="text-yellow-500">★</span>
-                    <span className="text-sm font-semibold">{tool.rating}</span>
-                    <span className="text-xs text-muted-foreground">
-                      ({tool.reviewCount.toLocaleString()})
-                    </span>
                   </div>
                 </CardHeader>
               </Card>

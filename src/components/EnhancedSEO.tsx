@@ -3,7 +3,6 @@ import { Tool } from '@/data/tools';
 import { 
   generateToolStructuredData,
   generateToolFAQStructuredData,
-  generateReviewStructuredData,
   generateBreadcrumbStructuredData,
   generateSEOTitle,
   generateMetaDescription,
@@ -59,7 +58,7 @@ export const EnhancedSEO = ({
       "@id": "https://toolsml.com/#website",
       "url": "https://toolsml.com",
       "name": "ToolsML",
-      "description": "Human-curated directory of AI tools with pricing, features, and reviews",
+      "description": "Directory of AI tools with pricing, features, and use cases.",
       "publisher": {
         "@type": "Organization",
         "name": "ToolsML",
@@ -73,7 +72,7 @@ export const EnhancedSEO = ({
         "@type": "SearchAction",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": "https://toolsml.com/?search={search_term_string}"
+          "urlTemplate": "https://toolsml.com/browse?q={search_term_string}"
         },
         "query-input": "required name=search_term_string"
       }
@@ -83,7 +82,6 @@ export const EnhancedSEO = ({
     if (tool && pageType === 'tool') {
       structuredDataArray.push(generateToolStructuredData(tool, canonicalUrl));
       structuredDataArray.push(generateToolFAQStructuredData(tool));
-      structuredDataArray.push(generateReviewStructuredData(tool));
     }
 
     // Breadcrumb structured data
@@ -148,8 +146,6 @@ export const EnhancedSEO = ({
         <>
           <meta name="twitter:label1" content="Category" />
           <meta name="twitter:data1" content={`AI ${category} Tools`} />
-          <meta name="twitter:label2" content="Rating" />
-          <meta name="twitter:data2" content={`${tool.rating}/5 (${tool.reviewCount} reviews)`} />
         </>
       )}
 

@@ -18,11 +18,9 @@ const allCategories = [
   { id: 'social', name: 'Social Media Tools', emoji: '📱' },
 ];
 
-// Get top tools by rating
+// Use the canonical directory order for footer links.
 const getTopTools = () => {
-  return [...tools]
-    .sort((a, b) => b.rating - a.rating)
-    .slice(0, 12);
+  return tools.slice(0, 12);
 };
 
 // Get ALL tags (no slicing - includes every tag for comprehensive internal linking)
@@ -52,7 +50,7 @@ const Footer = () => {
           <div className="lg:col-span-1 space-y-4">
             <h3 className="text-2xl font-black text-gradient">ToolsML</h3>
             <p className="text-gray-400 leading-relaxed text-sm">
-              Discover and compare 500+ AI tools for every task. Human-curated directory updated weekly.
+              Discover and compare AI tools for every task.
             </p>
             <div className="flex flex-col gap-2">
               <Link to="/about" className="text-gray-400 hover:text-white text-sm transition-colors">About Us</Link>
@@ -83,7 +81,7 @@ const Footer = () => {
 
           {/* Top Tools */}
           <div>
-            <h4 className="text-lg font-semibold mb-4">Popular AI Tools</h4>
+            <h4 className="text-lg font-semibold mb-4">AI Tools Directory</h4>
             <ul className="space-y-2 text-gray-400">
               {topTools.map((tool) => (
                 <li key={tool.id}>
