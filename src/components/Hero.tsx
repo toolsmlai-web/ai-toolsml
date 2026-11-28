@@ -1,22 +1,52 @@
 import { Search, Sparkles, ArrowRight, Star, TrendingUp, Zap } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
+import { getPopulatedCategories } from "@/lib/category-presentation";
+import { tools } from "@/data/tools";
+
+const suggestedSearches = [
+  "AI writer", "background remover", "video editor", "code assistant", "chatbot", "image generator"
+];
+
+const categoryEmojis: Record<string, string> = {
+  writing: "✍️",
+  design: "🎨",
+  coding: "💻",
+  marketing: "📈",
+  productivity: "⚡",
+  audio: "🎵",
+  video: "🎬",
+  research: "🔬",
+  data: "📊",
+  automation: "🤖",
+  sales: "💼",
+  social: "📱",
+  seo: "🔎",
+};
+
+const featuredCategories = getPopulatedCategories()
+  .slice(0, 4)
+  .map((category) => ({
+    name: category.label,
+    slug: category.value,
+    icon: categoryEmojis[category.value] ?? "✨",
+    count: category.toolCount,
+  }));
+
+const stats = [
+  { icon: Star, value: tools.length, label: "AI tools listed" },
+  { icon: TrendingUp, value: getPopulatedCategories().length, label: "Active categories" },
+  {
+    icon: Zap,
+    value: tools.filter((tool) => tool.pricing === "Free" || tool.pricing === "Freemium").length,
+    label: "Free or freemium tools",
+  },
+];
 
 const Hero = () => {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState(0);
-
-  const suggestedSearches = [
-    "AI writer", "background remover", "video editor", "code assistant", "chatbot", "image generator"
-  ];
-
-  const featuredCategories = [
-    { name: "Writing", icon: "✍️", count: "200+" },
-    { name: "Design", icon: "🎨", count: "150+" },
-    { name: "Coding", icon: "💻", count: "180+" },
-    { name: "Video", icon: "🎬", count: "120+" },
-  ];
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -28,7 +58,7 @@ const Hero = () => {
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      navigate(`/?search=${encodeURIComponent(searchQuery.trim())}`);
+      navigate(`/browse?q=${encodeURIComponent(searchQuery.trim())}`);
     }
   };
 
@@ -46,9 +76,11 @@ const Hero = () => {
           {/* Eyebrow */}
           <div className="inline-flex items-center gap-2 bg-primary-foreground/10 backdrop-blur-sm px-4 py-2 rounded-full border border-primary-foreground/10 animate-fade-in">
             <Sparkles className="w-4 h-4 text-primary-foreground" />
-            <span className="text-sm font-medium text-primary-foreground">Discover 1000+ AI Tools</span>
-            <span className="text-primary-foreground/80">•</span>
-            <span className="text-sm text-primary-foreground/90">Updated Weekly</span>
+            <span className="text-sm font-medium text-primary-foreground">
+              {tools.length} AI tools listed
+            </span>
+            <span className="text-primary-foreground" aria-hidden="true">•</span>
+            <span className="text-sm text-primary-foreground">Curated directory</span>
           </div>
 
           {/* Main Title - LCP Element with priority rendering */}
@@ -62,8 +94,7 @@ const Hero = () => {
           
           {/* Subtitle */}
           <p className="hero-subtitle max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: '0.2s' }}>
-            Human-curated directory with detailed pricing, features, and real-world use cases. 
-            Trusted by 50,000+ professionals to find their ideal AI solutions.
+            Compare AI tools by features, pricing, and use case in one searchable directory.
           </p>
           
           {/* Search Bar */}
@@ -77,6 +108,7 @@ const Hero = () => {
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
+                    aria-label="Search AI tools"
                     placeholder="Search AI tools by name, category, or use case..."
                     className="w-full py-4 pl-14 pr-36 bg-transparent rounded-xl text-foreground placeholder:text-muted-foreground text-lg outline-none"
                   />
@@ -97,9 +129,10 @@ const Hero = () => {
               {suggestedSearches.map((search, index) => (
                 <button
                   key={index}
+                  aria-label={`Search for ${search}`}
                   onClick={() => {
                     setSearchQuery(search);
-                    navigate(`/?search=${encodeURIComponent(search)}`);
+                    navigate(`/browse?q=${encodeURIComponent(search)}`);
                   }}
                   className="text-primary-foreground/80 hover:text-primary-foreground text-sm px-3 py-1 rounded-full bg-primary-foreground/10 hover:bg-primary-foreground/20 transition-all duration-200"
                 >
@@ -111,33 +144,17 @@ const Hero = () => {
 
           {/* Stats Row */}
           <div className="flex flex-wrap justify-center gap-8 md:gap-12 pt-8 animate-fade-in" style={{ animationDelay: '0.4s' }}>
-            <div className="flex items-center gap-3 text-primary-foreground/90">
-              <div className="p-2 bg-primary-foreground/10 rounded-lg">
-                <Star className="w-5 h-5" />
+            {stats.map((stat) => (
+              <div key={stat.label} className="flex items-center gap-3 text-primary-foreground">
+                <div className="p-2 bg-primary-foreground/10 rounded-lg">
+                  <stat.icon className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div className="text-left">
+                  <div className="text-xl font-semibold">{stat.value}</div>
+                  <div className="text-sm text-primary-foreground">{stat.label}</div>
+                </div>
               </div>
-              <div className="text-left">
-                <div className="text-xl font-semibold">4.8/5</div>
-                <div className="text-sm text-primary-foreground/80">Avg Rating</div>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 text-primary-foreground/90">
-              <div className="p-2 bg-primary-foreground/10 rounded-lg">
-                <TrendingUp className="w-5 h-5" />
-              </div>
-              <div className="text-left">
-                <div className="text-xl font-semibold">200+</div>
-                <div className="text-sm text-primary-foreground/80">Categories</div>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 text-primary-foreground/90">
-              <div className="p-2 bg-primary-foreground/10 rounded-lg">
-                <Zap className="w-5 h-5" />
-              </div>
-              <div className="text-left">
-                <div className="text-xl font-semibold">50K+</div>
-                <div className="text-sm text-primary-foreground/80">Monthly Users</div>
-              </div>
-            </div>
+            ))}
           </div>
 
           {/* Category Pills */}
@@ -145,14 +162,14 @@ const Hero = () => {
             {featuredCategories.map((category, index) => (
               <button
                 key={category.name}
-                onClick={() => navigate(`/category/${category.name.toLowerCase()}`)}
+                onClick={() => navigate(`/category/${category.slug}`)}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-full transition-all duration-300 ${
                   index === activeCategory
                     ? 'bg-primary-foreground text-foreground shadow-lg scale-105'
                     : 'bg-primary-foreground/10 text-primary-foreground hover:bg-primary-foreground/20'
                 }`}
               >
-                <span>{category.icon}</span>
+                <span aria-hidden="true">{category.icon}</span>
                 <span className="font-medium">{category.name}</span>
                 <span className={`text-xs px-2 py-0.5 rounded-full ${
                   index === activeCategory ? 'bg-primary/10 text-primary' : 'bg-primary-foreground/20'

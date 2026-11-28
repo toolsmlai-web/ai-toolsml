@@ -62,7 +62,7 @@ const changelogEntries = [
       {
         type: "feature",
         title: "Advanced Filtering",
-        description: "Filter tools by pricing model, rating, category, and more"
+        description: "Filter tools by pricing model, category, and other listed attributes"
       },
       {
         type: "feature",
@@ -143,7 +143,7 @@ const Changelog = () => {
       />
       <Header />
       
-      <main className="pt-20">
+      <main id="main-content" tabIndex={-1} className="pt-20">
         <section className="hero-gradient py-20">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div className="text-6xl mb-4">📋</div>

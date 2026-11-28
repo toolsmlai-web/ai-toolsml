@@ -100,8 +100,6 @@ const AdvancedMetaTags = ({
           <meta property="product:condition" content="new" />
           <meta property="product:brand" content={tool.company} />
           <meta property="product:category" content={`AI ${tool.category} Tools`} />
-          <meta property="product:rating:value" content={tool.rating.toString()} />
-          <meta property="product:rating:count" content={tool.reviewCount.toString()} />
         </>
       )}
 

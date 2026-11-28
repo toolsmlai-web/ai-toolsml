@@ -63,7 +63,7 @@ const OtherAITools = () => {
 
       <SEOHelmet
         title={`Other AI Tools ${year} — Hidden Gems Beyond ChatGPT & Midjourney`}
-        description={`Discover ${nicheTools.length}+ lesser-known AI tools for automation, data analysis, sales, social media, SEO, audio, and research. Curated reviews with pricing and ratings.`}
+        description={`Browse AI tools for automation, data analysis, sales, social media, SEO, audio, and research, with descriptions and pricing information where available.`}
         keywords="other ai tools, ai tools list, alternative ai tools, niche ai tools, ai automation tools, ai data tools, ai sales tools"
         url="https://toolsml.com/other-ai-tools"
         structuredData={structuredData}
@@ -76,7 +76,7 @@ const OtherAITools = () => {
         maxItems={20}
       />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <main id="main-content" tabIndex={-1} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },

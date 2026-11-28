@@ -44,15 +44,15 @@ const Blog = () => {
   return (
     <div className="min-h-screen">
       <AdvancedSEO 
-        title="AI Tools Blog - Latest Insights & Trends | ToolsML"
-        description="Stay updated with the latest AI tools, trends, and insights. Expert reviews, guides, and industry analysis from ToolsML."
+        title="AI Tools Articles & Guides | ToolsML"
+        description="Read articles and guides about AI tools and their use cases."
         keywords="AI tools blog, artificial intelligence news, AI trends, tech insights"
         url="/blog"
         pageType="blog"
       />
       <Header />
       
-      <main className="pt-20">
+      <main id="main-content" tabIndex={-1} className="pt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <Breadcrumb items={[
             { label: 'Home', href: '/' },
@@ -66,7 +66,7 @@ const Blog = () => {
               AI Tools Blog
             </h1>
             <p className="hero-subtitle">
-              Latest insights, trends, and expert reviews on AI tools
+              Articles and guides about AI tools
             </p>
           </div>
         </section>

@@ -42,14 +42,14 @@ const ToolDetail = () => {
   if (!tool) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-center">
+        <main id="main-content" tabIndex={-1} className="text-center">
           <h1 className="text-4xl font-bold text-foreground mb-4">Tool Not Found</h1>
           <p className="text-muted-foreground mb-8">The tool you're looking for doesn't exist.</p>
           <Button onClick={() => navigate('/')}>
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to Home
           </Button>
-        </div>
+        </main>
       </div>
     );
   }
@@ -95,7 +95,7 @@ const ToolDetail = () => {
       </Helmet>
       <Header />
       
-      <div className="pt-20">
+      <main id="main-content" tabIndex={-1} className="pt-20">
       {/* Header - LCP optimized with contain for better rendering */}
       <div className="bg-gradient-to-r from-primary/10 to-primary/5 border-b" style={{ contain: 'layout style' }}>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -150,11 +150,6 @@ const ToolDetail = () => {
               </div>
               
               <div className="flex flex-wrap items-center gap-6 text-sm text-muted-foreground mb-6">
-                <div className="flex items-center gap-1">
-                  <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                  <span className="font-semibold text-foreground">{tool.rating}</span>
-                  <span>({tool.reviewCount.toLocaleString()} reviews)</span>
-                </div>
                 <div className="flex items-center gap-1">
                   <Building className="h-4 w-4" />
                   <span>{tool.company}</span>
@@ -294,32 +289,6 @@ const ToolDetail = () => {
 
             <Card>
               <CardHeader>
-                <CardTitle>User Rating</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="flex items-center">
-                    {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        className={`h-5 w-5 ${
-                          i < Math.floor(tool.rating)
-                            ? 'fill-yellow-400 text-yellow-400'
-                            : 'text-gray-300'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                  <span className="text-2xl font-bold text-foreground">{tool.rating}</span>
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  Based on {tool.reviewCount.toLocaleString()} reviews
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
                 <CardTitle>Get Started</CardTitle>
               </CardHeader>
               <CardContent>
@@ -346,7 +315,7 @@ const ToolDetail = () => {
           <ToolRecommendations 
             currentTool={tool}
             showSimilar={true}
-            showTrending={true}
+            showDirectoryTools={true}
             showPersonalized={false}
           />
         </div>
@@ -392,8 +361,8 @@ const ToolDetail = () => {
         <div className="mt-12">
           <PopularTags maxItems={12} />
         </div>
-      </div>
-      </div>
+        </div>
+    </main>
       
       <Footer />
     </div>

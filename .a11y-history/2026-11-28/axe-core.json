@@ -1,0 +1,93 @@
+{
+  "skill": "axe-core",
+  "scope": [
+    "https://toolsml.com/ - 161 normalized public routes",
+    "axe-core 4.14.1; tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa"
+  ],
+  "findings": [
+    {
+      "rule": "color-contrast",
+      "wcag": "1.4.3 AA",
+      "severity": "serious",
+      "confidence": "high",
+      "location": "https://toolsml.com/ (shared UI; 159 affected routes)",
+      "summary": "Axe found 1,468 text contrast failures across 159 routes.",
+      "fix": "Adjust shared foreground/background tokens so normal text reaches 4.5:1 and large text reaches 3:1; verify every affected theme and state.",
+      "evidence": "1,468 nodes; 159 pages affected.",
+      "component": "Shared text and card styles"
+    },
+    {
+      "rule": "label-content-name-mismatch",
+      "wcag": "2.5.3 A",
+      "severity": "serious",
+      "confidence": "high",
+      "location": "https://toolsml.com/ (shared tool controls; 101 affected routes)",
+      "summary": "Axe found 181 controls whose accessible name does not include their visible label.",
+      "fix": "Make each accessible name contain the visible text verbatim, then add any needed context after that text.",
+      "evidence": "181 nodes; 101 pages affected.",
+      "component": "Shared tool controls"
+    },
+    {
+      "rule": "link-name",
+      "wcag": "2.4.4 A; 4.1.2 A",
+      "severity": "serious",
+      "confidence": "high",
+      "location": "https://toolsml.com/ (shared navigation and page links)",
+      "summary": "Axe found 159 links with no accessible name, one on each of 159 routes.",
+      "fix": "Give each functional link concise visible text or an accessible name; remove empty decorative links from the accessibility tree.",
+      "evidence": "159 nodes; 159 pages affected.",
+      "component": "Shared navigation and links"
+    },
+    {
+      "rule": "button-name",
+      "wcag": "4.1.2 A",
+      "severity": "critical",
+      "confidence": "high",
+      "location": "https://toolsml.com/ (buttons on 3 routes)",
+      "summary": "Axe found 6 buttons without accessible names on 3 routes.",
+      "fix": "Add visible button text or a concise accessible name describing the action; verify the name in the accessibility tree.",
+      "evidence": "6 nodes; 3 pages affected.",
+      "component": "Page action buttons"
+    },
+    {
+      "rule": "nested-interactive",
+      "wcag": "4.1.2 A",
+      "severity": "serious",
+      "confidence": "high",
+      "location": "https://toolsml.com/ (one affected route)",
+      "summary": "Axe found 13 interactive controls nested inside other interactive controls.",
+      "fix": "Restructure the markup so interactive elements are siblings; use one action per control and preserve the intended card navigation.",
+      "evidence": "13 nodes on 1 page.",
+      "component": "Interactive card controls"
+    },
+    {
+      "rule": "target-size",
+      "wcag": "2.5.8 AA",
+      "severity": "serious",
+      "confidence": "high",
+      "location": "https://toolsml.com/ (one affected route)",
+      "summary": "Axe found 13 interactive targets that do not meet the minimum target-size or spacing requirement.",
+      "fix": "Make targets at least 24 by 24 CSS pixels or provide sufficient spacing; prefer 44 by 44 pixels for comfortable touch use.",
+      "evidence": "13 nodes on 1 page.",
+      "component": "Compact interactive controls"
+    },
+    {
+      "rule": "link-in-text-block",
+      "wcag": "1.4.1 A",
+      "severity": "serious",
+      "confidence": "high",
+      "location": "https://toolsml.com/ (3 affected routes)",
+      "summary": "Axe found 3 inline links that are distinguished from surrounding text by color alone.",
+      "fix": "Add a persistent non-color cue such as an underline, and keep the link text contrast sufficient in every state.",
+      "evidence": "3 nodes; 3 pages affected."
+    }
+  ],
+  "passed": [],
+  "notes": [
+    "Audit date: 2026-11-28. The scan visited all 161 normalized public routes; 159 had one or more axe violations.",
+    "Aggregate scan results contained 1,843 rule-node instances: 6 critical and 1,837 serious. Node counts are not counts of unique defects or users.",
+    "Axe pass totals and per-node details were not preserved in the compact evidence. Do not interpret the generated score as a WCAG conformance claim.",
+    "The 132,720,764-byte raw scan was removed after the C: drive reached zero free bytes. ACCESSIBILITY-SCAN.md retains the captured aggregate counts.",
+    "Axe checks only automated rules and cannot establish WCAG conformance; see the report for the manual review scope and remaining test gaps."
+  ]
+}

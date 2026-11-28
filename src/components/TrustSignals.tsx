@@ -1,32 +1,36 @@
 import { Link } from "react-router-dom";
-import { Shield, Users, TrendingUp, CheckCircle } from "lucide-react";
+import { Search, TrendingUp, Tags, Wrench } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { getPopulatedCategories } from "@/lib/category-presentation";
+import { tools } from "@/data/tools";
 
 const TrustSignals = () => {
+  const freeTools = tools.filter((tool) => tool.pricing === "Free" || tool.pricing === "Freemium").length;
+  const tagCount = new Set(tools.flatMap((tool) => tool.tags)).size;
   const trustMetrics = [
     {
-      icon: Users,
-      value: "50K+",
-      label: "Monthly Users",
-      description: "Professionals trust our recommendations"
+      icon: Wrench,
+      value: tools.length,
+      label: "Tools Listed",
+      description: "Browse the current directory"
     },
     {
-      icon: CheckCircle,
-      value: "200+",
-      label: "Curated Tools",
-      description: "Hand-reviewed and regularly updated"
+      icon: Search,
+      value: getPopulatedCategories().length,
+      label: "Active Categories",
+      description: "Explore tools by use case"
     },
     {
       icon: TrendingUp,
-      value: "Weekly",
-      label: "Updates",
-      description: "Fresh tools and reviews every week"
+      value: freeTools,
+      label: "Free or Freemium",
+      description: "Listings with free access options"
     },
     {
-      icon: Shield,
-      value: "Human",
-      label: "Verified",
-      description: "Real testing by our editorial team"
+      icon: Tags,
+      value: tagCount,
+      label: "Searchable Tags",
+      description: "Use tags to discover related tools"
     }
   ];
 
@@ -64,9 +68,9 @@ const TrustSignals = () => {
             How ToolsML Curates AI Tools
           </h3>
           <p className="text-muted-foreground max-w-3xl mx-auto mb-6">
-            Our editorial team manually tests every AI tool before adding it to our directory. 
-            We evaluate functionality, pricing transparency, user experience, and real-world value 
-            to ensure you get reliable recommendations.
+            Listings are organized to help you compare descriptions, features, pricing, and use
+            cases. Product details can change, so check the provider's site for the latest
+            information and contact us if you notice an error.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link

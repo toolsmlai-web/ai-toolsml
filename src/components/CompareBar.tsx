@@ -29,10 +29,12 @@ const CompareBar = () => {
               >
                 <span className="text-sm font-medium">{tool.title}</span>
                 <button
+                  type="button"
+                  aria-label={`Remove ${tool.title} from comparison`}
                   onClick={() => removeFromCompare(tool.id)}
                   className="text-muted-foreground hover:text-destructive transition-colors"
                 >
-                  <X className="w-4 h-4" />
+                  <X aria-hidden="true" className="w-4 h-4" />
                 </button>
               </div>
             ))}

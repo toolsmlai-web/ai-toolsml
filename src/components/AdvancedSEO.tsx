@@ -16,6 +16,7 @@ interface AdvancedSEOProps {
   url?: string;
   tool?: Tool;
   category?: string;
+  noIndex?: boolean;
   pageType?: 'homepage' | 'tool' | 'category' | 'blog';
 }
 
@@ -30,6 +31,7 @@ export const AdvancedSEO = ({
   url,
   tool,
   category,
+  noIndex = false,
   pageType = 'homepage'
 }: AdvancedSEOProps) => {
   // Generate optimized, dynamic content using SEO utility functions
@@ -116,8 +118,8 @@ export const AdvancedSEO = ({
       <meta name="twitter:creator" content="@toolsml" />
       
       {/* Additional Meta Tags */}
-      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-      <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+      <meta name="robots" content={noIndex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+      <meta name="googlebot" content={noIndex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
       <meta name="author" content="ToolsML Editorial Team" />
       <meta name="publisher" content="ToolsML" />
       <meta name="format-detection" content="telephone=no" />
@@ -139,8 +141,6 @@ export const AdvancedSEO = ({
           <meta name="application-name" content={tool.title} />
           <meta property="product:brand" content={tool.company} />
           <meta property="product:category" content={`AI ${tool.category} Tools`} />
-          <meta property="product:rating:value" content={tool.rating.toString()} />
-          <meta property="product:rating:count" content={tool.reviewCount.toString()} />
           {tool.features.length > 0 && (
             <meta name="keywords" content={`${tool.title}, ${tool.features.slice(0, 3).join(', ')}, ${tool.tags.join(', ')}`} />
           )}

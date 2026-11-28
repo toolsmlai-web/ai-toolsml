@@ -3,11 +3,22 @@ import { X, Shield, Settings } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
 
 const PrivacyConsentBanner = () => {
   const { isAuthenticated, profile, refreshProfile } = useAuth();
+  const { toast } = useToast();
   const [showBanner, setShowBanner] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [preferences, setPreferences] = useState({
@@ -74,14 +85,20 @@ const PrivacyConsentBanner = () => {
     // Save to database if user is authenticated
     if (isAuthenticated) {
       try {
-        await supabase
+        const { error } = await supabase
           .from('profiles')
           .update({ privacy_preferences: prefs })
           .eq('id', profile?.id);
-        
+
+        if (error) throw error;
         await refreshProfile();
       } catch (error) {
         console.error('Failed to save privacy preferences:', error);
+        toast({
+          title: 'Could not save account preferences',
+          description: 'Your choices are saved in this browser, but not to your account.',
+          variant: 'destructive',
+        });
       }
     }
 
@@ -91,7 +108,10 @@ const PrivacyConsentBanner = () => {
     }));
   };
 
-  const updatePreference = (key: keyof typeof preferences, value: any) => {
+  const updatePreference = <Key extends keyof typeof preferences>(
+    key: Key,
+    value: (typeof preferences)[Key],
+  ) => {
     setPreferences(prev => ({ ...prev, [key]: value }));
   };
 
@@ -141,31 +161,24 @@ const PrivacyConsentBanner = () => {
         </Card>
       </div>
 
-      {/* Settings Modal */}
-      {showSettings && (
-        <div className="fixed inset-0 z-[60] bg-background/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <Card className="w-full max-w-md p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold">Privacy Settings</h3>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setShowSettings(false)}
-                aria-label="Close privacy settings"
-              >
-                <X className="h-4 w-4" />
-              </Button>
-            </div>
-
+      <Dialog open={showSettings} onOpenChange={setShowSettings}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Privacy Settings</DialogTitle>
+            <DialogDescription>
+              Choose how your usage and marketing preferences are handled.
+            </DialogDescription>
+          </DialogHeader>
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="font-medium">Analytics</p>
+                  <Label htmlFor="analytics-consent" className="font-medium">Analytics</Label>
                   <p className="text-sm text-muted-foreground">
                     Help us improve by allowing usage analytics
                   </p>
                 </div>
                 <Switch
+                  id="analytics-consent"
                   checked={preferences.analytics_consent}
                   onCheckedChange={(checked) => 
                     updatePreference('analytics_consent', checked)
@@ -175,12 +188,13 @@ const PrivacyConsentBanner = () => {
 
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="font-medium">Marketing</p>
+                  <Label htmlFor="marketing-consent" className="font-medium">Marketing</Label>
                   <p className="text-sm text-muted-foreground">
                     Receive updates about new AI tools
                   </p>
                 </div>
                 <Switch
+                  id="marketing-consent"
                   checked={preferences.marketing_consent}
                   onCheckedChange={(checked) => 
                     updatePreference('marketing_consent', checked)
@@ -190,12 +204,13 @@ const PrivacyConsentBanner = () => {
 
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="font-medium">Opt out of tracking</p>
+                  <Label htmlFor="analytics-opt-out" className="font-medium">Opt out of tracking</Label>
                   <p className="text-sm text-muted-foreground">
                     Completely disable behavioral analytics
                   </p>
                 </div>
                 <Switch
+                  id="analytics-opt-out"
                   checked={preferences.opt_out_analytics}
                   onCheckedChange={(checked) => 
                     updatePreference('opt_out_analytics', checked)
@@ -204,8 +219,9 @@ const PrivacyConsentBanner = () => {
               </div>
 
               <div>
-                <p className="font-medium mb-2">Data Retention</p>
+                <Label htmlFor="data-retention" className="font-medium mb-2 block">Data Retention</Label>
                 <select
+                  id="data-retention"
                   value={preferences.data_retention_months}
                   onChange={(e) => 
                     updatePreference('data_retention_months', parseInt(e.target.value))
@@ -223,21 +239,16 @@ const PrivacyConsentBanner = () => {
               </div>
             </div>
 
-            <div className="flex gap-3 mt-6">
-              <Button onClick={handleSaveCustom} className="flex-1">
-                Save Preferences
-              </Button>
-              <Button 
-                variant="outline" 
-                onClick={() => setShowSettings(false)}
-                className="flex-1"
-              >
-                Cancel
-              </Button>
-            </div>
-          </Card>
-        </div>
-      )}
+          <DialogFooter>
+            <Button onClick={handleSaveCustom}>
+              Save Preferences
+            </Button>
+            <Button variant="outline" onClick={() => setShowSettings(false)}>
+              Cancel
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </>
   );
 };

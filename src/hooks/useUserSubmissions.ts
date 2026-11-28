@@ -3,15 +3,13 @@ import { Tool } from '@/data/tools';
 
 const USER_SUBMISSIONS_KEY = 'toolsml-user-submissions';
 
-export interface UserSubmission extends Omit<Tool, 'id' | 'longDescription' | 'pros' | 'cons' | 'rating' | 'reviewCount' | 'founded'> {
+export interface UserSubmission extends Omit<Tool, 'id' | 'longDescription' | 'pros' | 'cons' | 'founded'> {
   id: string;
   submittedAt: string;
   status: 'pending' | 'approved' | 'rejected';
   longDescription: string;
   pros: string[];
   cons: string[];
-  rating: number;
-  reviewCount: number;
   founded: string;
 }
 
@@ -30,7 +28,7 @@ export const useUserSubmissions = () => {
     }
   }, []);
 
-  const addSubmission = (submissionData: Omit<UserSubmission, 'id' | 'submittedAt' | 'status' | 'rating' | 'reviewCount' | 'founded' | 'longDescription' | 'pros' | 'cons'>) => {
+  const addSubmission = (submissionData: Omit<UserSubmission, 'id' | 'submittedAt' | 'status' | 'founded' | 'longDescription' | 'pros' | 'cons'>) => {
     const newSubmission: UserSubmission = {
       ...submissionData,
       id: `user-${Date.now()}`,
@@ -39,9 +37,7 @@ export const useUserSubmissions = () => {
       longDescription: submissionData.description,
       pros: ['User-submitted tool'],
       cons: ['Pending review'],
-      rating: 0,
-      reviewCount: 0,
-      founded: new Date().getFullYear().toString()
+      founded: 'Unknown'
     };
 
     setUserSubmissions(prev => {

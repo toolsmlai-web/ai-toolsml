@@ -3,7 +3,7 @@
  * Comprehensive schema templates for rich snippets in Google search results
  */
 
-import { Tool, getSchemaPrice } from '@/data/tools';
+import { Tool } from '@/data/tools';
 
 const BASE_URL = 'https://toolsml.com';
 
@@ -14,7 +14,7 @@ export const organizationSchema = {
   "name": "ToolsML",
   "url": BASE_URL,
   "logo": `${BASE_URL}/og-image.jpg`,
-  "description": "Discover and compare the best AI tools. Human-curated directory of 1000+ AI tools for writing, design, video, code, and more.",
+  "description": "Discover and compare AI tools by category, features, and pricing.",
   "foundingDate": "2024",
   "sameAs": [
     "https://twitter.com/toolsml",
@@ -26,13 +26,6 @@ export const organizationSchema = {
     "url": `${BASE_URL}/contact`,
     "email": "hello@toolsml.com"
   },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.8",
-    "reviewCount": "50000",
-    "bestRating": "5",
-    "worstRating": "1"
-  }
 };
 
 // WebSite Schema with SearchAction - Use on Home Page
@@ -42,7 +35,7 @@ export const websiteSchema = {
   "name": "ToolsML",
   "alternateName": "Tools ML - AI Tool Directory",
   "url": BASE_URL,
-  "description": "Find and compare 1000+ AI tools for writing, design, video, code, and more.",
+  "description": "Find and compare AI tools by category, features, and pricing.",
   "potentialAction": {
     "@type": "SearchAction",
     "target": {
@@ -84,7 +77,6 @@ export const generateToolSchema = (tool: Tool) => ({
   "url": `${BASE_URL}/tool/${tool.id}`,
   "image": `${BASE_URL}/og-image.jpg`,
   "operatingSystem": "Web",
-  "datePublished": `${tool.founded}-01-01`,
   "author": {
     "@type": "Organization",
     "name": tool.company
@@ -93,66 +85,8 @@ export const generateToolSchema = (tool: Tool) => ({
     "@type": "Organization",
     "name": "ToolsML"
   },
-  "offers": {
-    "@type": "Offer",
-    "price": getSchemaPrice(tool),
-    "priceCurrency": tool.priceInfo?.currency || "USD",
-    "availability": "https://schema.org/InStock",
-    "priceValidUntil": new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0],
-    ...(tool.priceInfo?.priceDescription && { "description": tool.priceInfo.priceDescription })
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": tool.rating.toFixed(1),
-    "reviewCount": tool.reviewCount.toString(),
-    "bestRating": "5",
-    "worstRating": "1"
-  },
   "featureList": tool.features,
   "keywords": tool.tags.join(", ")
-});
-
-// Product Review Schema for tool pages
-export const generateReviewSchema = (tool: Tool) => ({
-  "@context": "https://schema.org",
-  "@type": "Review",
-  "itemReviewed": {
-    "@type": "SoftwareApplication",
-    "name": tool.title,
-    "applicationCategory": "AI Tool"
-  },
-  "reviewRating": {
-    "@type": "Rating",
-    "ratingValue": tool.rating.toFixed(1),
-    "bestRating": "5",
-    "worstRating": "1"
-  },
-  "author": {
-    "@type": "Organization",
-    "name": "ToolsML Editorial Team"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ToolsML"
-  },
-  "datePublished": new Date().toISOString().split('T')[0],
-  "reviewBody": `${tool.title} is a ${tool.pricing.toLowerCase()} ${tool.category} AI tool. ${tool.description}`,
-  "positiveNotes": {
-    "@type": "ItemList",
-    "itemListElement": tool.pros.map((pro, index) => ({
-      "@type": "ListItem",
-      "position": index + 1,
-      "name": pro
-    }))
-  },
-  "negativeNotes": {
-    "@type": "ItemList",
-    "itemListElement": tool.cons.map((con, index) => ({
-      "@type": "ListItem",
-      "position": index + 1,
-      "name": con
-    }))
-  }
 });
 
 // ItemList Schema for tool collections
@@ -303,14 +237,13 @@ export const combineSchemas = (...schemas: object[]) => ({
 // Generate complete tool page schema (combines multiple schemas)
 export const generateCompleteToolSchema = (tool: Tool) => {
   const toolSchema = generateToolSchema(tool);
-  const reviewSchema = generateReviewSchema(tool);
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Home", url: "/" },
     { name: tool.category.charAt(0).toUpperCase() + tool.category.slice(1), url: `/category/${tool.category}` },
     { name: tool.title, url: `/tool/${tool.id}` }
   ]);
   
-  return combineSchemas(toolSchema, reviewSchema, breadcrumbSchema);
+  return combineSchemas(toolSchema, breadcrumbSchema);
 };
 
 // Generate category page schema
@@ -318,7 +251,7 @@ export const generateCompleteCategorySchema = (category: string, tools: Tool[], 
   const categoryName = category.charAt(0).toUpperCase() + category.slice(1);
   
   const collectionSchema = generateCollectionPageSchema({
-    name: `Best ${categoryName} AI Tools 2025`,
+    name: `AI ${categoryName} Tools`,
     description,
     url: `/category/${category}`,
     toolCount: tools.length,
@@ -331,8 +264,8 @@ export const generateCompleteCategorySchema = (category: string, tools: Tool[], 
       url: `/tool/${tool.id}`,
       description: tool.description
     })),
-    `Top ${categoryName} AI Tools`,
-    `Curated list of the best ${categoryName} AI tools`
+    `AI ${categoryName} Tools`,
+    `Tools listed in the ${categoryName} category`
   );
   
   const breadcrumbSchema = generateBreadcrumbSchema([
@@ -349,7 +282,6 @@ export default {
   websiteSchema,
   generateBreadcrumbSchema,
   generateToolSchema,
-  generateReviewSchema,
   generateItemListSchema,
   generateCollectionPageSchema,
   generateFAQSchema,

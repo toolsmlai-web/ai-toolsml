@@ -1,12 +1,10 @@
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
-import { Star, ExternalLink, ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { tools } from "@/data/tools";
 
 const FeaturedTools = () => {
-  const featuredTools = [...tools]
-    .sort((a, b) => (b.rating * b.reviewCount) - (a.rating * a.reviewCount))
-    .slice(0, 8);
+  const featuredTools = tools.slice(0, 8);
 
   const getPricingStyle = (pricing: string) => {
     switch (pricing) {
@@ -28,11 +26,11 @@ const FeaturedTools = () => {
               <div className="p-1.5 bg-primary/10 rounded-lg">
                 <Sparkles className="w-4 h-4 text-primary" />
               </div>
-              <span className="text-sm font-medium text-primary">Editor's Choice</span>
+              <span className="text-sm font-medium text-primary">ToolsML directory</span>
             </div>
             <h2 className="section-title">Featured Tools</h2>
             <p className="section-subtitle mt-2">
-              Hand-picked AI tools that deliver exceptional value and user satisfaction
+              Browse a selection of tools listed in the directory
             </p>
           </div>
           <Link
@@ -46,7 +44,7 @@ const FeaturedTools = () => {
 
         {/* Tools Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {featuredTools.map((tool, index) => (
+          {featuredTools.map((tool) => (
             <Link 
               key={tool.id} 
               to={`/tool/${tool.id}`}
@@ -57,11 +55,6 @@ const FeaturedTools = () => {
                 <div className="text-3xl p-2 bg-muted/50 rounded-xl group-hover:scale-110 transition-transform duration-300">
                   {tool.icon}
                 </div>
-                {index < 3 && (
-                  <Badge className="bg-gradient-secondary text-white border-0 text-xs font-medium">
-                    Top Pick
-                  </Badge>
-                )}
               </div>
               
               {/* Title & Description */}
@@ -97,14 +90,6 @@ const FeaturedTools = () => {
 
               {/* Footer */}
               <div className="flex items-center justify-between pt-3 border-t border-border/50">
-                <div className="flex items-center gap-1.5">
-                  <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
-                  <span className="text-sm font-semibold text-foreground">{tool.rating}</span>
-                  <span className="text-xs text-muted-foreground">
-                    ({tool.reviewCount.toLocaleString()})
-                  </span>
-                </div>
-                
                 <span className="text-sm font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
                   Explore
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -120,7 +105,7 @@ const FeaturedTools = () => {
             to="/tools"
             className="btn-gradient inline-flex items-center gap-2 text-base"
           >
-            Explore All 1000+ Tools
+            Explore All {tools.length} Tools
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

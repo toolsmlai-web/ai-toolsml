@@ -1,82 +1,10 @@
 import { Link } from "react-router-dom";
-import { 
-  Pen, 
-  Palette, 
-  Video, 
-  Code, 
-  Megaphone, 
-  Search, 
-  Zap, 
-  GraduationCap,
-  ArrowRight
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { getPopulatedCategories } from "@/lib/category-presentation";
 
-const categories = [
-  {
-    id: "writing",
-    label: "Writing & Content",
-    icon: Pen,
-    description: "AI writers, editors, and content creators",
-    count: "45+",
-    color: "from-violet-500 to-purple-600"
-  },
-  {
-    id: "design",
-    label: "Design & Creative",
-    icon: Palette,
-    description: "Image generators, editors, and design tools",
-    count: "38+",
-    color: "from-pink-500 to-rose-600"
-  },
-  {
-    id: "coding",
-    label: "Development",
-    icon: Code,
-    description: "Development assistants and automation",
-    count: "52+",
-    color: "from-cyan-500 to-blue-600"
-  },
-  {
-    id: "marketing",
-    label: "Marketing",
-    icon: Megaphone,
-    description: "Campaign tools and analytics platforms",
-    count: "31+",
-    color: "from-orange-500 to-amber-600"
-  },
-  {
-    id: "productivity",
-    label: "Productivity",
-    icon: Zap,
-    description: "Workflow automation and optimization",
-    count: "41+",
-    color: "from-emerald-500 to-teal-600"
-  },
-  {
-    id: "video",
-    label: "Video & Media",
-    icon: Video,
-    description: "Video creation, editing, and enhancement",
-    count: "29+",
-    color: "from-red-500 to-pink-600"
-  },
-  {
-    id: "research",
-    label: "Research & Analytics",
-    icon: Search,
-    description: "Data analysis and information discovery",
-    count: "24+",
-    color: "from-indigo-500 to-violet-600"
-  },
-  {
-    id: "audio",
-    label: "Education & Learning",
-    icon: GraduationCap,
-    description: "Learning platforms and educational tools",
-    count: "18+",
-    color: "from-sky-500 to-cyan-600"
-  }
-];
+const categories = getPopulatedCategories()
+  .sort((a, b) => b.toolCount - a.toolCount)
+  .slice(0, 8);
 
 const CategoriesGrid = () => {
   return (
@@ -99,8 +27,8 @@ const CategoriesGrid = () => {
             const IconComponent = category.icon;
             return (
               <Link
-                key={category.id}
-                to={`/category/${category.id}`}
+                key={category.value}
+                to={`/category/${category.value}`}
                 className="group relative bg-card hover:bg-card rounded-2xl p-6 border border-border/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover overflow-hidden"
               >
                 {/* Gradient overlay on hover */}
@@ -119,7 +47,7 @@ const CategoriesGrid = () => {
                         {category.label}
                       </h3>
                       <span className="text-xs font-medium text-muted-foreground bg-muted px-2 py-1 rounded-full">
-                        {category.count}
+                        {category.toolCount} tools
                       </span>
                     </div>
                     <p className="text-sm text-muted-foreground leading-relaxed">

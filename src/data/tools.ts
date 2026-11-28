@@ -19,8 +19,6 @@ export interface Tool {
   features: string[];
   pros: string[];
   cons: string[];
-  rating: number;
-  reviewCount: number;
   founded: string;
   company: string;
 }
@@ -71,8 +69,6 @@ export const tools: Tool[] = [
       'Privacy concerns for sensitive business data',
       'Expensive for teams ($25-30/user/month)'
     ],
-    rating: 4.8,
-    reviewCount: 15420,
     founded: '2022',
     company: 'OpenAI'
   },
@@ -112,8 +108,6 @@ export const tools: Tool[] = [
       'Less control than Stable Diffusion for technical users',
       'Images are public by default on lower plans'
     ],
-    rating: 4.7,
-    reviewCount: 8935,
     founded: '2021',
     company: 'Midjourney Inc.'
   },
@@ -153,8 +147,6 @@ export const tools: Tool[] = [
       'Autocomplete can be distracting in small files',
       'Less effective for niche or proprietary frameworks'
     ],
-    rating: 4.6,
-    reviewCount: 12760,
     founded: '2021',
     company: 'GitHub/Microsoft'
   },
@@ -194,8 +186,6 @@ export const tools: Tool[] = [
       'Limited creative writing and fiction capabilities',
       'Word limits on lower plans can be restrictive'
     ],
-    rating: 4.5,
-    reviewCount: 6840,
     founded: '2021',
     company: 'Jasper AI'
   },
@@ -228,8 +218,6 @@ export const tools: Tool[] = [
       'Quality varies by genre',
       'Free tier restrictions'
     ],
-    rating: 4.3,
-    reviewCount: 3920,
     founded: '2017',
     company: 'Mubert'
   },
@@ -263,8 +251,6 @@ export const tools: Tool[] = [
       'Sometimes slow responses',
       'Citation quality varies'
     ],
-    rating: 4.4,
-    reviewCount: 5670,
     founded: '2022',
     company: 'Perplexity AI'
   },
@@ -304,8 +290,6 @@ export const tools: Tool[] = [
       'No image generation capability',
       'Smaller plugin/integration ecosystem than ChatGPT'
     ],
-    rating: 4.6,
-    reviewCount: 4230,
     founded: '2023',
     company: 'Anthropic'
   },
@@ -338,8 +322,6 @@ export const tools: Tool[] = [
       'Hardware requirements',
       'Setup complexity'
     ],
-    rating: 4.5,
-    reviewCount: 7890,
     founded: '2022',
     company: 'Stability AI'
   },
@@ -380,8 +362,6 @@ export const tools: Tool[] = [
       'Limited offline functionality compared to native apps',
       'Database features have a learning curve'
     ],
-    rating: 4.6,
-    reviewCount: 8920,
     founded: '2016',
     company: 'Notion Labs'
   },
@@ -414,8 +394,6 @@ export const tools: Tool[] = [
       'Requires good audio quality',
       'Privacy concerns for sensitive meetings'
     ],
-    rating: 4.5,
-    reviewCount: 12340,
     founded: '2016',
     company: 'Otter.ai'
   },
@@ -448,8 +426,6 @@ export const tools: Tool[] = [
       'Limited customization on free plan',
       'Requires calendar access permissions'
     ],
-    rating: 4.4,
-    reviewCount: 5670,
     founded: '2019',
     company: 'Reclaim.ai'
   },
@@ -482,8 +458,6 @@ export const tools: Tool[] = [
       'Steep learning curve',
       'Performance can be slow with large projects'
     ],
-    rating: 4.3,
-    reviewCount: 15890,
     founded: '2017',
     company: 'ClickUp'
   },
@@ -517,8 +491,6 @@ export const tools: Tool[] = [
       'Limited emotional expression in avatars',
       'Requires script preparation'
     ],
-    rating: 4.5,
-    reviewCount: 7230,
     founded: '2017',
     company: 'Synthesia'
   },
@@ -557,8 +529,6 @@ export const tools: Tool[] = [
       'Expensive for heavy commercial usage',
       'AI-generated video quality still below live footage'
     ],
-    rating: 4.6,
-    reviewCount: 9140,
     founded: '2018',
     company: 'Runway AI'
   },
@@ -597,8 +567,6 @@ export const tools: Tool[] = [
       'Overdub requires training with your voice',
       'Pro features require paid subscription'
     ],
-    rating: 4.7,
-    reviewCount: 8760,
     founded: '2017',
     company: 'Descript'
   },
@@ -637,8 +605,6 @@ export const tools: Tool[] = [
       'Voice cloning requires clear, clean audio samples',
       'Some voices sound less natural in certain languages'
     ],
-    rating: 4.8,
-    reviewCount: 11200,
     founded: '2022',
     company: 'ElevenLabs'
   },
@@ -671,8 +637,6 @@ export const tools: Tool[] = [
       'Limited compared to standalone AI tools',
       'Learning curve for new users'
     ],
-    rating: 4.4,
-    reviewCount: 6890,
     founded: '2023',
     company: 'Adobe'
   },
@@ -706,8 +670,6 @@ export const tools: Tool[] = [
       'Learning curve for advanced features',
       'Limited AI features on free tier'
     ],
-    rating: 4.3,
-    reviewCount: 9870,
     founded: '2006',
     company: 'HubSpot'
   },
@@ -740,8 +702,6 @@ export const tools: Tool[] = [
       'Requires significant ad spend to be effective',
       'Less control over individual campaign decisions'
     ],
-    rating: 4.6,
-    reviewCount: 1240,
     founded: '2010',
     company: 'Albert Technologies'
   },
@@ -774,8 +734,6 @@ export const tools: Tool[] = [
       'Complex interface for beginners',
       'Limited free trial'
     ],
-    rating: 4.4,
-    reviewCount: 7650,
     founded: '2010',
     company: 'Sprout Social'
   },
@@ -808,8 +766,6 @@ export const tools: Tool[] = [
       'Requires careful compliance management',
       'Learning curve for optimization'
     ],
-    rating: 4.2,
-    reviewCount: 3940,
     founded: '2017',
     company: 'Reply'
   },
@@ -842,8 +798,6 @@ export const tools: Tool[] = [
       'Complex interface',
       'Requires SEO knowledge to use effectively'
     ],
-    rating: 4.3,
-    reviewCount: 2180,
     founded: '2013',
     company: 'MarketMuse'
   },
@@ -877,8 +831,6 @@ export const tools: Tool[] = [
       'Complex workflows can be hard to debug',
       'Limited customization for complex logic'
     ],
-    rating: 4.5,
-    reviewCount: 18900,
     founded: '2011',
     company: 'Zapier'
   },
@@ -911,8 +863,6 @@ export const tools: Tool[] = [
       'Can feel template-based',
       'Migration away from Wix can be difficult'
     ],
-    rating: 4.2,
-    reviewCount: 14560,
     founded: '2006',
     company: 'Wix.com'
   },
@@ -946,8 +896,6 @@ export const tools: Tool[] = [
       'File size limitations on free plan',
       'Requires internet connection for most features'
     ],
-    rating: 4.6,
-    reviewCount: 12890,
     founded: '2015',
     company: 'Loom'
   },
@@ -987,8 +935,6 @@ export const tools: Tool[] = [
       'AI features still early-stage vs specialized AI tools',
       'Can be expensive for large teams ($15-45/editor/month)'
     ],
-    rating: 4.7,
-    reviewCount: 21340,
     founded: '2012',
     company: 'Figma'
   },
@@ -1022,8 +968,6 @@ export const tools: Tool[] = [
       'No advanced analytics features',
       'Cannot access raw data'
     ],
-    rating: 4.4,
-    reviewCount: 5670,
     founded: '2006',
     company: 'Google'
   },
@@ -1056,8 +1000,6 @@ export const tools: Tool[] = [
       'Complex interface for beginners',
       'Data accuracy can vary by region'
     ],
-    rating: 4.5,
-    reviewCount: 8930,
     founded: '2008',
     company: 'Semrush'
   },
@@ -1090,8 +1032,6 @@ export const tools: Tool[] = [
       'Requires meeting participants\' consent',
       'Limited customization options'
     ],
-    rating: 4.3,
-    reviewCount: 6780,
     founded: '2019',
     company: 'Fireflies.ai'
   },
@@ -1125,8 +1065,6 @@ export const tools: Tool[] = [
       'Can be overwhelming for beginners',
       'Focuses mainly on on-page SEO'
     ],
-    rating: 4.6,
-    reviewCount: 4920,
     founded: '2017',
     company: 'Surfer'
   },
@@ -1160,8 +1098,6 @@ export const tools: Tool[] = [
       'Limited free assessment options',
       'Focuses primarily on algorithmic skills'
     ],
-    rating: 4.2,
-    reviewCount: 3450,
     founded: '2015',
     company: 'CodeSignal'
   },
@@ -1194,8 +1130,6 @@ export const tools: Tool[] = [
       'Requires understanding of testing concepts',
       'Premium features can be expensive'
     ],
-    rating: 4.1,
-    reviewCount: 2180,
     founded: '2022',
     company: 'CodiumAI'
   },
@@ -1228,8 +1162,6 @@ export const tools: Tool[] = [
       'Limited compared to local development',
       'Internet dependency'
     ],
-    rating: 4.3,
-    reviewCount: 5670,
     founded: '2016',
     company: 'Replit'
   },
@@ -1262,8 +1194,6 @@ export const tools: Tool[] = [
       'Limited support compared to commercial options',
       'Self-hosting requirements'
     ],
-    rating: 4.2,
-    reviewCount: 1890,
     founded: '2023',
     company: 'DeepSeek'
   },
@@ -1297,8 +1227,6 @@ export const tools: Tool[] = [
       'Limited compared to full browsers',
       'Newer product with limited features'
     ],
-    rating: 4.5,
-    reviewCount: 3420,
     founded: '2019',
     company: 'The Browser Company'
   }

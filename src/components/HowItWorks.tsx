@@ -1,4 +1,6 @@
-import { Search, Filter, Star, TrendingUp, CheckCircle } from "lucide-react";
+import { Search, Filter, CheckCircle, ExternalLink, ListChecks } from "lucide-react";
+import { getPopulatedCategories } from "@/lib/category-presentation";
+import { tools } from "@/data/tools";
 
 const HowItWorks = () => {
   const steps = [
@@ -6,33 +8,33 @@ const HowItWorks = () => {
       icon: Search,
       step: "01",
       title: "Search & Discover",
-      description: "Browse 1000+ AI tools across 200+ categories with our intelligent search."
+      description: `Search ${tools.length} listed tools across ${getPopulatedCategories().length} categories.`
     },
     {
       icon: Filter,
       step: "02",
       title: "Filter & Compare",
-      description: "Narrow options by pricing, features, ratings. Compare tools side-by-side."
+      description: "Narrow options by category, pricing, and features. Compare listed details side-by-side."
     },
     {
-      icon: Star,
+      icon: ListChecks,
       step: "03",
-      title: "Read Reviews",
-      description: "Access authentic reviews and learn from real user experiences."
+      title: "Review Tool Details",
+      description: "Check each listing's features and pricing information."
     },
     {
-      icon: TrendingUp,
+      icon: ExternalLink,
       step: "04",
-      title: "Stay Updated",
-      description: "Get weekly updates on new tools and emerging AI technologies."
+      title: "Visit the Provider",
+      description: "Verify current capabilities, pricing, and terms on the provider's website."
     }
   ];
 
   const benefits = [
-    "Human-curated quality — every tool manually reviewed",
-    "Transparent pricing — no hidden fees or affiliate bias",
-    "200+ categories — from development to marketing",
-    "Active community — real-world user perspectives"
+    "Descriptions and features in one directory",
+    "Pricing information where available",
+    `${getPopulatedCategories().length} active categories`,
+    "Direct links to tool providers"
   ];
 
   return (
@@ -99,8 +101,8 @@ const HowItWorks = () => {
               <h3 className="text-3xl md:text-4xl text-primary-foreground mb-4" style={{ fontFamily: 'Instrument Serif, serif' }}>
                 Why Choose ToolsML?
               </h3>
-              <p className="text-primary-foreground/80 text-lg leading-relaxed">
-                Join thousands of professionals who trust us to discover the best AI tools for their workflows.
+              <p className="text-primary-foreground text-lg leading-relaxed">
+                Use the directory to discover tools and compare the information available for each listing.
               </p>
             </div>
             
@@ -110,7 +112,7 @@ const HowItWorks = () => {
                   <div className="mt-0.5 p-1 bg-primary-foreground/20 rounded-full">
                     <CheckCircle className="w-4 h-4" />
                   </div>
-                  <span className="text-primary-foreground/90">{benefit}</span>
+                  <span className="text-primary-foreground">{benefit}</span>
                 </div>
               ))}
             </div>

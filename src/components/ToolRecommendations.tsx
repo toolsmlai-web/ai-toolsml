@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Link } from 'react-router-dom';
-import { Star, TrendingUp, Sparkles, ArrowRight } from 'lucide-react';
+import { Sparkles, ArrowRight } from 'lucide-react';
 import { Tool } from '@/data/tools';
 import { useRecommendations } from '@/hooks/useRecommendations';
 import { usePrivacyAnalytics } from '@/hooks/usePrivacyAnalytics';
@@ -10,7 +10,7 @@ import { usePrivacyAnalytics } from '@/hooks/usePrivacyAnalytics';
 interface ToolRecommendationsProps {
   currentTool?: Tool;
   showPersonalized?: boolean;
-  showTrending?: boolean;
+  showDirectoryTools?: boolean;
   showSimilar?: boolean;
   className?: string;
 }
@@ -18,14 +18,14 @@ interface ToolRecommendationsProps {
 const ToolRecommendations = ({ 
   currentTool, 
   showPersonalized = true,
-  showTrending = true,
+  showDirectoryTools = true,
   showSimilar = true,
   className = ""
 }: ToolRecommendationsProps) => {
-  const { similar, trending, personalized } = useRecommendations(currentTool);
+  const { similar, directory, personalized } = useRecommendations(currentTool);
   const { trackEvent } = usePrivacyAnalytics();
 
-  const handleRecommendationClick = (tool: Tool, source: 'similar' | 'trending' | 'personalized') => {
+  const handleRecommendationClick = (tool: Tool, source: 'similar' | 'directory' | 'personalized') => {
     trackEvent({
       event_type: 'recommendation_click',
       tool_id: tool.id,
@@ -37,7 +37,7 @@ const ToolRecommendations = ({
     });
   };
 
-  const ToolPreview = ({ tool, source }: { tool: Tool; source: 'similar' | 'trending' | 'personalized' }) => (
+  const ToolPreview = ({ tool, source }: { tool: Tool; source: 'similar' | 'directory' | 'personalized' }) => (
     <Link 
       to={`/tool/${tool.id}`}
       className="block group"
@@ -54,10 +54,6 @@ const ToolRecommendations = ({
                 <h4 className="font-semibold text-sm group-hover:text-primary transition-colors">
                   {tool.title}
                 </h4>
-                <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                  <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                  <span>{tool.rating}</span>
-                </div>
               </div>
             </div>
           </div>
@@ -83,7 +79,7 @@ const ToolRecommendations = ({
     </Link>
   );
 
-  if (!similar.length && !trending.length && !personalized.length) {
+  if (!similar.length && !directory.length && !personalized.length) {
     return null;
   }
 
@@ -108,19 +104,19 @@ const ToolRecommendations = ({
         </Card>
       )}
 
-      {/* Trending Tools */}
-      {showTrending && trending.length > 0 && (
+      {/* Directory Tools */}
+      {showDirectoryTools && directory.length > 0 && (
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg">
-              <TrendingUp className="w-5 h-5 text-primary" />
-              Trending Tools
+              <Sparkles className="w-5 h-5 text-primary" />
+              Explore Tools
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {trending.slice(0, 6).map((tool) => (
-                <ToolPreview key={tool.id} tool={tool} source="trending" />
+              {directory.slice(0, 6).map((tool) => (
+                <ToolPreview key={tool.id} tool={tool} source="directory" />
               ))}
             </div>
             <div className="mt-6 text-center">
@@ -140,7 +136,7 @@ const ToolRecommendations = ({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg">
-              <Star className="w-5 h-5 text-primary" />
+              <Sparkles className="w-5 h-5 text-primary" />
               Recommended for You
             </CardTitle>
           </CardHeader>

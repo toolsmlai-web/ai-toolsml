@@ -188,7 +188,7 @@ const BlogPost = () => {
     return (
       <div className="min-h-screen">
         <Header />
-        <main className="pt-20">
+        <main id="main-content" tabIndex={-1} className="pt-20">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
             <h1 className="text-3xl font-bold text-foreground mb-4">Post Not Found</h1>
             <p className="text-muted-foreground mb-8">The blog post you're looking for doesn't exist.</p>
@@ -251,7 +251,7 @@ const BlogPost = () => {
       />
       <Header />
       
-      <main className="pt-20">
+      <main id="main-content" tabIndex={-1} className="pt-20">
         <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           {/* Back Navigation */}
           <div className="mb-8">

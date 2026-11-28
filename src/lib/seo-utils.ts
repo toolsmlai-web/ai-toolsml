@@ -26,13 +26,12 @@ export const generateSEOTitle = (
   }
   
   if (toolName) {
-    // Tool detail pages: "ChatGPT - AI Writing Assistant | ToolsML"
-    return `${toolName} - AI Assistant | ${baseName}`;
+    // Tool detail pages: "ChatGPT - AI Tool | ToolsML"
+    return `${toolName} - AI Tool | ${baseName}`;
   }
   
   if (category) {
-    // Category pages: "Best AI Writing Tools 2025 | ToolsML"
-    return `Best AI ${category.charAt(0).toUpperCase() + category.slice(1)} Tools 2025 | ${baseName}`;
+    return `AI ${category.charAt(0).toUpperCase() + category.slice(1)} Tools | ${baseName}`;
   }
   
   // Default homepage (kept under 60 characters)
@@ -56,15 +55,6 @@ export const generateMetaDescription = (
     // Tool-specific descriptions with use cases
     let baseDesc = `${toolName}: ${description}`;
     
-    // Add call-to-action to reach optimal length
-    if (baseDesc.length < minLength) {
-      baseDesc += ' Compare features, pricing & alternatives.';
-    }
-    
-    if (baseDesc.length < minLength) {
-      baseDesc += ' Read reviews & get started today.';
-    }
-    
     // Truncate if too long
     if (baseDesc.length > maxLength) {
       return baseDesc.substring(0, maxLength - 3) + '...';
@@ -76,7 +66,7 @@ export const generateMetaDescription = (
   if (category) {
     // Category-specific descriptions
     const categoryTitle = category.charAt(0).toUpperCase() + category.slice(1);
-    let categoryDesc = `Discover top AI ${category} tools in 2025. Compare features, pricing & user reviews.`;
+    let categoryDesc = `Discover AI ${category} tools. Compare listed features and pricing, and check current details with each provider.`;
     
     // Pad to optimal length if needed
     if (categoryDesc.length < minLength) {
@@ -92,20 +82,14 @@ export const generateMetaDescription = (
   }
   
   // Default description optimized for 150-160 characters
-  return "Find & compare 1000+ AI tools for writing, design, video, coding & more. Human-curated directory updated weekly. Compare features, pricing & reviews.";
+  return "Find and compare AI tools for writing, design, video, coding, and more. Browse categories, features, and pricing to discover tools for your workflow.";
 };
 
 /**
  * Generate comprehensive structured data for tools using SoftwareApplication schema
  * Includes all required fields for Google Search Console validation
  */
-export const generateToolStructuredData = (tool: Tool, url: string) => {
-  // Determine price value - always provide a valid price
-  const priceValue = tool.pricing === 'Free' ? '0' : 
-                     tool.pricing === 'Freemium' ? '0' : 
-                     tool.pricing === 'Subscription' ? '9.99' : '29.99';
-  
-  return {
+export const generateToolStructuredData = (tool: Tool, url: string) => ({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": tool.title,
@@ -113,81 +97,13 @@ export const generateToolStructuredData = (tool: Tool, url: string) => {
     "url": tool.website,
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web Browser",
-    "offers": {
-      "@type": "Offer",
-      "price": priceValue,
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock",
-      "url": tool.website,
-      "seller": {
-        "@type": "Organization",
-        "name": tool.company
-      },
-      "priceValidUntil": new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0],
-      "hasMerchantReturnPolicy": {
-        "@type": "MerchantReturnPolicy",
-        "applicableCountry": "US",
-        "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
-        "merchantReturnDays": 0,
-        "returnMethod": "https://schema.org/ReturnByMail"
-      },
-      "shippingDetails": {
-        "@type": "OfferShippingDetails",
-        "shippingRate": {
-          "@type": "MonetaryAmount",
-          "value": "0",
-          "currency": "USD"
-        },
-        "shippingDestination": {
-          "@type": "DefinedRegion",
-          "addressCountry": "US"
-        },
-        "deliveryTime": {
-          "@type": "ShippingDeliveryTime",
-          "handlingTime": {
-            "@type": "QuantitativeValue",
-            "minValue": 0,
-            "maxValue": 0,
-            "unitCode": "DAY"
-          },
-          "transitTime": {
-            "@type": "QuantitativeValue",
-            "minValue": 0,
-            "maxValue": 0,
-            "unitCode": "DAY"
-          }
-        }
-      }
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": tool.rating,
-      "reviewCount": tool.reviewCount,
-      "bestRating": 5,
-      "worstRating": 1
-    },
     "author": {
       "@type": "Organization",
       "name": tool.company
     },
-    "datePublished": tool.founded,
     "featureList": tool.features,
-    "softwareVersion": "Latest",
-    "downloadUrl": tool.website,
-    "installUrl": tool.website,
-    "storageRequirements": "No installation required",
-    "memoryRequirements": "Web browser with internet connection",
-    "processorRequirements": "Any modern device",
-    "keywords": tool.tags.join(', '),
-    "isAccessibleForFree": tool.pricing === 'Free' || tool.pricing === 'Freemium',
-    "screenshot": `https://toolsml.com/tool-screenshots/${tool.id}.jpg`,
-    "hasPart": tool.features.map((feature) => ({
-      "@type": "SoftwareSourceCode",
-      "name": feature,
-      "description": `${tool.title} ${feature.toLowerCase()}`
-    }))
-  };
-};
+    "keywords": tool.tags.join(', ')
+});
 
 /**
  * Generate category page structured data
@@ -200,19 +116,14 @@ export const generateCategoryStructuredData = (
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": `Best AI ${category.charAt(0).toUpperCase() + category.slice(1)} Tools`,
-    "description": `Comprehensive collection of the best AI ${category} tools, compared and reviewed.`,
+    "name": `AI ${category.charAt(0).toUpperCase() + category.slice(1)} Tools`,
+    "description": `AI ${category} tools listed in the ToolsML directory.`,
     "url": url,
     "hasPart": tools.slice(0, 10).map(tool => ({
       "@type": "SoftwareApplication",
       "@id": `https://toolsml.com/tool/${tool.id}`,
       "name": tool.title,
-      "description": tool.description,
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": tool.rating,
-        "reviewCount": tool.reviewCount
-      }
+      "description": tool.description
     })),
     "numberOfItems": tools.length,
     "mainEntity": {
@@ -290,30 +201,6 @@ export const generateToolFAQStructuredData = (tool: Tool) => {
 /**
  * Generate review structured data for tools
  */
-export const generateReviewStructuredData = (tool: Tool) => {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Review",
-    "itemReviewed": {
-      "@type": "SoftwareApplication",
-      "name": tool.title,
-      "description": tool.description
-    },
-    "reviewRating": {
-      "@type": "Rating",
-      "ratingValue": tool.rating,
-      "bestRating": 5,
-      "worstRating": 1
-    },
-    "author": {
-      "@type": "Organization",
-      "name": "ToolsML Editorial Team"
-    },
-    "reviewBody": `${tool.title} is ${tool.description.toLowerCase()} Key strengths: ${tool.pros.join(', ')}. Areas for improvement: ${tool.cons.join(', ')}.`,
-    "datePublished": new Date().toISOString()
-  };
-};
-
 /**
  * Generate optimized keywords for pages
  */
@@ -430,10 +317,9 @@ export const optimizeMetaDescription = (description: string): string => {
   
   const paddingOptions = [
     ' Compare features & pricing.',
-    ' Read user reviews.',
-    ' Find the best solution for your needs.',
-    ' Updated weekly with new tools.',
-    ' Start your free trial today.'
+    ' Confirm current details with the provider.',
+    'Find the best solution for your needs.',
+    ' Check current plans with the provider.',
   ];
   
   for (const padding of paddingOptions) {
