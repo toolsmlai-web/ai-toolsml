@@ -4,33 +4,33 @@ const WhyChooseUs = () => {
   const benefits = [
     {
       icon: <Shield className="w-6 h-6" />,
-      title: "Human-Curated Quality",
-      description: "Every AI tool is personally tested and reviewed by our expert team. We don't just list tools—we evaluate them for real-world performance, reliability, and value. Our rigorous vetting process ensures you only see tools worth your time and investment."
+      title: "Browse a focused directory",
+      description: "Explore AI tools across categories such as writing, design, coding, and productivity. Use search and filters to narrow the listings to your needs."
     },
     {
       icon: <Zap className="w-6 h-6" />,
-      title: "Always Up-to-Date",
-      description: "The AI landscape evolves rapidly. We update our directory weekly with the latest tools, pricing changes, and feature updates. Never miss out on breakthrough AI innovations or important changes to your favorite tools. Stay ahead of the curve with fresh discoveries every week."
+      title: "Check key details",
+      description: "Listings summarize tool descriptions, features, and pricing models. Product details can change, so confirm current capabilities and prices directly with each provider."
     },
     {
       icon: <Users className="w-6 h-6" />,
-      title: "Unbiased Comparisons",
-      description: "No sponsored rankings or hidden agendas. Our tool comparisons are based on objective criteria: features, pricing, user reviews, and real performance metrics. We help you make informed decisions by presenting honest, data-driven insights from actual users and industry experts."
+      title: "Compare options",
+      description: "Use the comparison feature to review selected tools side by side. Treat directory information as a starting point and verify important details with the provider."
     },
     {
       icon: <TrendingUp className="w-6 h-6" />,
-      title: "Smart Recommendations",
-      description: "Our intelligent recommendation engine analyzes your needs, budget, and use case to suggest the perfect AI tools. Whether you're a startup founder, content creator, developer, or enterprise team, we match you with tools that actually solve your specific challenges."
+      title: "Browse by category",
+      description: "Open a category page to explore tools grouped by their listed use area, then visit provider websites to assess whether a tool meets your requirements."
     },
     {
       icon: <Award className="w-6 h-6" />,
-      title: "Comprehensive Details",
-      description: "Go beyond basic listings with in-depth reviews covering pricing tiers, feature breakdowns, integration capabilities, learning curves, and customer support quality. We provide the complete picture so you can evaluate tools confidently before committing."
+      title: "Save favorites",
+      description: "Save tools to a favorites list in your browser so you can return to them later."
     },
     {
       icon: <CheckCircle className="w-6 h-6" />,
-      title: "Community-Driven Insights",
-      description: "Benefit from thousands of real user reviews and ratings. Our community shares honest experiences, use cases, and tips to help you understand how tools perform in real-world scenarios across different industries and team sizes."
+      title: "Suggest a listing",
+      description: "Submit a tool or contact us with corrections to help keep the directory useful."
     }
   ];
 
@@ -42,8 +42,7 @@ const WhyChooseUs = () => {
             Why Choose ToolsML for Your AI Tool Discovery?
           </h2>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            We're not just another directory. ToolsML is your trusted partner in navigating the complex world of AI tools. 
-            Here's what makes us different and why thousands of professionals, creators, and teams rely on us every day.
+            Search, browse, compare, and save AI tool listings. Verify current product details with providers before making a decision.
           </p>
         </div>
 
@@ -74,7 +73,7 @@ const WhyChooseUs = () => {
           <div className="inline-flex items-center gap-2 bg-primary/10 rounded-full px-6 py-3">
             <CheckCircle className="w-5 h-5 text-primary" />
             <span className="text-foreground font-medium">
-              Trusted by 100,000+ users worldwide to find the perfect AI tools
+              Explore tools, then confirm current details with their providers.
             </span>
           </div>
         </div>

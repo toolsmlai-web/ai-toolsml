@@ -39,25 +39,12 @@ export const useRecommendations = (currentTool?: Tool) => {
       score += 20;
     }
     
-    // Similar rating range
-    const ratingDiff = Math.abs(tool1.rating - tool2.rating);
-    if (ratingDiff <= 0.5) {
-      score += 15;
-    }
-    
     return score;
   };
 
-  // Get trending tools (highest rated with recent activity)
-  const getTrendingTools = (limit = 6) => {
-    return allTools
-      .map(tool => ({
-        tool,
-        trendScore: tool.rating * 10 + tool.reviewCount * 0.1
-      }))
-      .sort((a, b) => b.trendScore - a.trendScore)
-      .slice(0, limit)
-      .map(item => item.tool);
+  // Show catalog entries without implying popularity or recent activity.
+  const getDirectoryTools = (limit = 6) => {
+    return allTools.slice(0, limit);
   };
 
   // Get personalized recommendations based on user behavior
@@ -71,6 +58,10 @@ export const useRecommendations = (currentTool?: Tool) => {
       ...recentlyViewed.flatMap(t => t.tags),
       ...favorites.flatMap(id => allTools.find(t => t.id === id)?.tags || [])
     ]);
+
+    if (userCategories.size === 0 && userTags.size === 0) {
+      return [];
+    }
 
     return allTools
       .filter(tool => !favorites.includes(tool.id) && !recentlyViewed.some(r => r.id === tool.id))
@@ -95,28 +86,20 @@ export const useRecommendations = (currentTool?: Tool) => {
     const matchingTags = tool.tags.filter(tag => userTags.has(tag));
     score += matchingTags.length * 15;
     
-    // Base quality score
-    score += tool.rating * 5;
-    
-    // Popularity bonus
-    score += Math.log(tool.reviewCount + 1) * 2;
-    
     return score;
   };
 
-  // Get tools by category popularity
-  const getPopularByCategory = (category: string, limit = 4) => {
+  const getByCategory = (category: string, limit = 4) => {
     return allTools
       .filter(tool => tool.category === category)
-      .sort((a, b) => b.reviewCount - a.reviewCount)
       .slice(0, limit);
   };
 
   const recommendations = useMemo(() => ({
     similar: currentTool ? getSimilarTools(currentTool) : [],
-    trending: getTrendingTools(),
+    directory: getDirectoryTools(),
     personalized: getPersonalizedRecommendations(),
-    byCategory: (category: string) => getPopularByCategory(category),
+    byCategory: (category: string) => getByCategory(category),
   }), [currentTool, recentlyViewed, favorites]);
 
   return recommendations;

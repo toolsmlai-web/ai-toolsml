@@ -1,11 +1,10 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import AdvancedSEO from "@/components/AdvancedSEO";
 import ToolCard from "@/components/ToolCard";
 import Pagination from "@/components/Pagination";
-import { ToolsGridSkeleton } from "@/components/LoadingStates";
 import ItemListSchema from "@/components/ItemListSchema";
 import Breadcrumb from "@/components/Breadcrumb";
 import { PopularTags, FeaturedToolsLinks, CategoryLinks, ContextualCTA } from "@/components/InternalLinks";
@@ -38,9 +37,7 @@ const categories = [
 ];
 
 const sortOptions = [
-  { label: "Best Match", value: "rating" },
-  { label: "Most Popular", value: "popularity" },
-  { label: "Newest First", value: "name" },
+  { label: "Name A-Z", value: "name" },
   { label: "Category", value: "category" },
   { label: "Pricing", value: "pricing" },
 ];
@@ -54,17 +51,14 @@ const pricingFilters = [
 ];
 
 const BrowseTools = () => {
-  const [isLoading, setIsLoading] = useState(true);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const { search, category, sort, page, updateSearch, updateCategory, updateSort, updatePage, clearFilters } = useUrlState();
   const { trackEvent } = usePrivacyAnalytics();
   const [localSearch, setLocalSearch] = useState(search);
   const [pricingFilter, setPricingFilter] = useState("all");
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 300);
-    return () => clearTimeout(timer);
-  }, []);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const categoryTriggerRef = useRef<HTMLButtonElement>(null);
+  const pricingTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -73,7 +67,11 @@ const BrowseTools = () => {
       }
     }, 300);
     return () => clearTimeout(timer);
-  }, [localSearch]);
+  }, [localSearch, search, updateSearch]);
+
+  useEffect(() => {
+    setLocalSearch(search);
+  }, [search]);
 
   const allTools = getAllTools();
 
@@ -94,12 +92,6 @@ const BrowseTools = () => {
 
     // Sort tools
     switch (sort) {
-      case "rating":
-        tools = [...tools].sort((a, b) => b.rating - a.rating);
-        break;
-      case "popularity":
-        tools = [...tools].sort((a, b) => b.reviewCount - a.reviewCount);
-        break;
       case "category":
         tools = [...tools].sort((a, b) => a.category.localeCompare(b.category));
         break;
@@ -131,6 +123,9 @@ const BrowseTools = () => {
   };
 
   const activeFiltersCount = [search, category, pricingFilter !== "all"].filter(Boolean).length;
+  const focusControl = (control: HTMLElement | null) => {
+    window.requestAnimationFrame(() => control?.focus());
+  };
 
   const breadcrumbItems = [
     { label: "Home", href: "/" },
@@ -142,20 +137,8 @@ const BrowseTools = () => {
     : "Browse All AI Tools - Complete Directory | ToolsML";
   
   const seoDescription = category
-    ? `Explore our complete collection of ${category} AI tools. Filter by pricing, features, and more. Find the perfect AI tool for your needs.`
-    : `Explore ${allTools.length}+ AI tools in our complete directory. Filter by category, pricing, and features. Find the perfect AI tool for your needs.`;
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-background">
-        <Header />
-        <main className="pt-20">
-          <ToolsGridSkeleton />
-        </main>
-        <Footer />
-      </div>
-    );
-  }
+    ? `Explore listed ${category} AI tools. Filter by pricing and search for tools that fit your needs.`
+    : `Explore ${allTools.length} listed AI tools. Filter by category and pricing to find tools for your needs.`;
 
   return (
     <div className="min-h-screen bg-background">
@@ -169,12 +152,12 @@ const BrowseTools = () => {
       <ItemListSchema 
         items={paginatedTools}
         listName="All AI Tools Directory"
-        listDescription={`Complete directory of ${allTools.length}+ AI tools and software applications`}
+        listDescription={`Directory of ${allTools.length} listed AI tools and software applications`}
       />
       
       <Header />
       
-      <main className="pt-24 pb-20">
+      <main id="main-content" tabIndex={-1} className="pt-24 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={breadcrumbItems} />
           
@@ -184,7 +167,7 @@ const BrowseTools = () => {
               Browse All AI Tools
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Explore our complete directory of {allTools.length}+ AI tools. Filter, search, and find the perfect tool for your needs.
+              Explore our directory of {allTools.length} listed AI tools. Filter and search by category, pricing, and use case.
             </p>
           </div>
 
@@ -193,19 +176,21 @@ const BrowseTools = () => {
             <div className="flex flex-col lg:flex-row gap-4">
               {/* Search */}
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <Input
+                  ref={searchInputRef}
                   type="text"
                   placeholder="Search tools by name, feature, or use case..."
                   value={localSearch}
                   onChange={(e) => setLocalSearch(e.target.value)}
                   className="pl-10"
+                  aria-label="Search tools by name, feature, or use case"
                 />
               </div>
 
               {/* Category Filter */}
               <Select value={category || "all"} onValueChange={(val) => updateCategory(val === "all" ? "" : val)}>
-                <SelectTrigger className="w-full lg:w-48">
+                <SelectTrigger ref={categoryTriggerRef} className="w-full lg:w-48" aria-label="Filter by category">
                   <SelectValue placeholder="Category" />
                 </SelectTrigger>
                 <SelectContent>
@@ -218,8 +203,11 @@ const BrowseTools = () => {
               </Select>
 
               {/* Pricing Filter */}
-              <Select value={pricingFilter} onValueChange={setPricingFilter}>
-                <SelectTrigger className="w-full lg:w-40">
+              <Select value={pricingFilter} onValueChange={(value) => {
+                setPricingFilter(value);
+                updatePage(1);
+              }}>
+              <SelectTrigger ref={pricingTriggerRef} className="w-full lg:w-40" aria-label="Filter by pricing">
                   <SelectValue placeholder="Pricing" />
                 </SelectTrigger>
                 <SelectContent>
@@ -232,8 +220,8 @@ const BrowseTools = () => {
               </Select>
 
               {/* Sort */}
-              <Select value={sort || "rating"} onValueChange={updateSort}>
-                <SelectTrigger className="w-full lg:w-40">
+              <Select value={sort} onValueChange={updateSort}>
+                <SelectTrigger className="w-full lg:w-40" aria-label="Sort tools">
                   <SelectValue placeholder="Sort by" />
                 </SelectTrigger>
                 <SelectContent>
@@ -249,8 +237,8 @@ const BrowseTools = () => {
             {/* Active Filters & View Toggle */}
             <div className="flex flex-wrap items-center justify-between gap-4 mt-4 pt-4 border-t border-border">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-sm text-muted-foreground">
-                  {filteredTools.length} tools found
+                <span className="text-sm text-muted-foreground" role="status" aria-live="polite" aria-atomic="true">
+                  {filteredTools.length} {filteredTools.length === 1 ? "tool" : "tools"} found
                 </span>
                 
                 {activeFiltersCount > 0 && (
@@ -258,23 +246,52 @@ const BrowseTools = () => {
                     <span className="text-border">|</span>
                     {search && (
                       <Badge variant="secondary" className="gap-1">
-                        Search: {search}
-                        <X className="w-3 h-3 cursor-pointer" onClick={() => { setLocalSearch(""); updateSearch(""); }} />
+                        <span>Search: {search}</span>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          className="h-5 w-5"
+                          aria-label="Remove search filter"
+                          onClick={() => {
+                            setLocalSearch("");
+                            updateSearch("");
+                            focusControl(searchInputRef.current);
+                          }}
+                        >
+                          <X aria-hidden="true" className="w-3 h-3" />
+                        </Button>
                       </Badge>
                     )}
                     {category && (
                       <Badge variant="secondary" className="gap-1">
-                        {category}
-                        <X className="w-3 h-3 cursor-pointer" onClick={() => updateCategory("")} />
+                        <span>{category}</span>
+                        <Button type="button" variant="ghost" size="icon" className="h-5 w-5" aria-label={`Remove ${category} category filter`} onClick={() => {
+                          updateCategory("");
+                          focusControl(categoryTriggerRef.current);
+                        }}>
+                          <X aria-hidden="true" className="w-3 h-3" />
+                        </Button>
                       </Badge>
                     )}
                     {pricingFilter !== "all" && (
                       <Badge variant="secondary" className="gap-1">
-                        {pricingFilter}
-                        <X className="w-3 h-3 cursor-pointer" onClick={() => setPricingFilter("all")} />
+                        <span>{pricingFilter}</span>
+                        <Button type="button" variant="ghost" size="icon" className="h-5 w-5" aria-label={`Remove ${pricingFilter} pricing filter`} onClick={() => {
+                          setPricingFilter("all");
+                          updatePage(1);
+                          focusControl(pricingTriggerRef.current);
+                        }}>
+                          <X aria-hidden="true" className="w-3 h-3" />
+                        </Button>
                       </Badge>
                     )}
-                    <Button variant="ghost" size="sm" onClick={() => { clearFilters(); setPricingFilter("all"); setLocalSearch(""); }}>
+                    <Button variant="ghost" size="sm" onClick={() => {
+                      clearFilters();
+                      setPricingFilter("all");
+                      setLocalSearch("");
+                      focusControl(searchInputRef.current);
+                    }}>
                       Clear all
                     </Button>
                   </>
@@ -287,6 +304,7 @@ const BrowseTools = () => {
                   size="sm"
                   onClick={() => setViewMode('grid')}
                   aria-label="Grid view"
+                  aria-pressed={viewMode === 'grid'}
                 >
                   <Grid3X3 className="w-4 h-4" />
                 </Button>
@@ -295,6 +313,7 @@ const BrowseTools = () => {
                   size="sm"
                   onClick={() => setViewMode('list')}
                   aria-label="List view"
+                  aria-pressed={viewMode === 'list'}
                 >
                   <List className="w-4 h-4" />
                 </Button>
@@ -310,7 +329,12 @@ const BrowseTools = () => {
               <p className="text-muted-foreground mb-6">
                 Try adjusting your filters or search terms
               </p>
-              <Button onClick={() => { clearFilters(); setPricingFilter("all"); setLocalSearch(""); }}>
+              <Button onClick={() => {
+                clearFilters();
+                setPricingFilter("all");
+                setLocalSearch("");
+                focusControl(searchInputRef.current);
+              }}>
                 Clear all filters
               </Button>
             </div>

@@ -2,10 +2,10 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { ThemeProvider } from "next-themes";
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, useEffect, useRef } from "react";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ToolsGridSkeleton } from "./components/LoadingStates";
 import { ProtectedRoute } from "./components/ProtectedRoute";
@@ -43,6 +43,7 @@ const VendorDashboard = lazy(() => import("./components/VendorDashboard"));
 const UserPrivacyDashboard = lazy(() => import("./components/UserPrivacyDashboard"));
 const AffiliateAnalyticsDashboard = lazy(() => import("./components/AffiliateAnalyticsDashboard").then(m => ({ default: m.AffiliateAnalyticsDashboard })));
 const SiteMap = lazy(() => import("./pages/SiteMap"));
+const Categories = lazy(() => import("./pages/Categories"));
 const BrowseTools = lazy(() => import("./pages/BrowseTools"));
 const OtherAITools = lazy(() => import("./pages/OtherAITools"));
 const Unsubscribe = lazy(() => import("./pages/Unsubscribe"));
@@ -55,6 +56,40 @@ const PageSkeleton = () => (
     <ToolsGridSkeleton />
   </div>
 );
+
+const RouteFocusManager = () => {
+  const { pathname } = useLocation();
+  const previousPath = useRef(pathname);
+
+  useEffect(() => {
+    if (previousPath.current === pathname) return;
+    previousPath.current = pathname;
+
+    function focusMain() {
+      const main = document.querySelector<HTMLElement>("main#main-content");
+      if (!main) return false;
+
+      main.focus();
+      observer.disconnect();
+      window.clearTimeout(timeout);
+      return true;
+    }
+
+    const observer = new MutationObserver(focusMain);
+    const timeout = window.setTimeout(() => observer.disconnect(), 5000);
+
+    if (focusMain()) return;
+
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timeout);
+    };
+  }, [pathname]);
+
+  return null;
+};
 
 const App = () => (
   <ErrorBoundary>
@@ -74,11 +109,14 @@ const App = () => (
               <PrerenderReady />
               <PrerenderMetaTags />
               <AnalyticsPageViews />
+              <a className="skip-link" href="#main-content">Skip to main content</a>
               <CompareBar />
               <PrivacyConsentBanner />
+              <RouteFocusManager />
               <Suspense fallback={<PageSkeleton />}>
                 <Routes>
                   <Route path="/" element={<Index />} />
+                  <Route path="/categories" element={<Categories />} />
                   <Route path="/tool/:id" element={<ToolDetail />} />
                   <Route path="/category/:category" element={<Category />} />
                   <Route path="/favorites" element={<Favorites />} />

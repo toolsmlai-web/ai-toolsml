@@ -5,7 +5,7 @@ import Footer from '@/components/Footer';
 import AdvancedSEO from '@/components/AdvancedSEO';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Star, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 const Compare = () => {
@@ -28,10 +28,10 @@ const Compare = () => {
   if (tools.length === 0) {
     return (
       <div className="min-h-screen">
-        <AdvancedSEO title="Compare AI Tools - ToolsML" url="/compare" pageType="homepage" />
+        <AdvancedSEO title="Compare AI Tools - ToolsML" url="/compare" noIndex pageType="homepage" />
         <Header />
         
-        <main className="pt-20">
+        <main id="main-content" tabIndex={-1} className="pt-20">
           <section className="py-20">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
               <div className="text-6xl mb-4">⚖️</div>
@@ -59,13 +59,14 @@ const Compare = () => {
     <div className="min-h-screen">
       <AdvancedSEO 
         title={`Compare ${tools.map(t => t.title).join(' vs ')} - AI Tools | ToolsML`}
-        description={`Side-by-side comparison of ${tools.map(t => t.title).join(', ')}. Compare features, pricing, and reviews.`}
+        description={`Side-by-side comparison of ${tools.map(t => t.title).join(', ')}. Compare listed features, pricing information, and provider details.`}
         url="/compare"
+        noIndex
         pageType="homepage"
       />
       <Header />
       
-      <main className="pt-20">
+      <main id="main-content" tabIndex={-1} className="pt-20">
         <section className="hero-gradient py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div className="text-4xl mb-4">⚖️</div>
@@ -98,25 +99,6 @@ const Compare = () => {
                       >
                         {tool.pricing}
                       </Badge>
-                    </div>
-
-                    {/* Rating */}
-                    <div className="flex items-center justify-center mb-4">
-                      <div className="flex items-center">
-                        {[...Array(5)].map((_, i) => (
-                          <Star
-                            key={i}
-                            className={`w-4 h-4 ${
-                              i < Math.floor(tool.rating)
-                                ? 'text-yellow-400 fill-current'
-                                : 'text-gray-300'
-                            }`}
-                          />
-                        ))}
-                        <span className="ml-2 text-sm text-muted-foreground">
-                          {tool.rating}/5
-                        </span>
-                      </div>
                     </div>
 
                     {/* Description */}

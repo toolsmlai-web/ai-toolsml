@@ -1,0 +1,113 @@
+{
+  "skill": "keyboard-navigator",
+  "scope": [
+    "src/pages/About.tsx",
+    "src/pages/Blog.tsx",
+    "src/pages/Unsubscribe.tsx",
+    "src/pages/ToolComparison.tsx",
+    "src/pages/Index.tsx",
+    "src/pages/SiteMap.tsx",
+    "src/pages/BrowseTools.tsx",
+    "src/components/FeaturedTools.tsx",
+    "src/components/PopularTools.tsx",
+    "src/components/EnhancedInternalLinks.tsx",
+    "src/components/InternalLinks.tsx",
+    "src/components/Footer.tsx",
+    "src/components/ToolRecommendations.tsx",
+    "src/components/ToolsGrid.tsx",
+    "src/components/ToolFilters.tsx",
+    "src/components/UserReviews.tsx",
+    "src/components/ToolPricing.tsx",
+    "src/App.tsx",
+    "src/components/CompareBar.tsx",
+    "src/components/PrivacyConsentBanner.tsx",
+    "src/index.css"
+  ],
+  "findings": [
+    {
+      "rule": "KEYBOARD-FOCUS-001",
+      "wcag": "2.4.3 A",
+      "severity": "moderate",
+      "confidence": "high",
+      "location": "src/App.tsx:78-80",
+      "summary": "The skip link follows the compare bar and consent banner, so first-time visitors may have to tab through their controls before reaching the page bypass link.",
+      "fix": "Render the skip link before CompareBar and PrivacyConsentBanner so it is the first focusable element in the page.",
+      "evidence": "<CompareBar /><PrivacyConsentBanner /><a className=\"skip-link\" href=\"#main-content\">",
+      "component": "Global skip link"
+    },
+    {
+      "rule": "KEYBOARD-FOCUS-002",
+      "wcag": "2.4.3 A",
+      "severity": "moderate",
+      "confidence": "medium",
+      "location": "src/App.tsx:82-143",
+      "summary": "React Router changes routes without moving focus to the new page, so focus can remain on a removed link or fall back to the document body.",
+      "fix": "On location changes, focus the new route's main element or heading after it renders, while preserving intentional skip-link navigation.",
+      "evidence": "The Routes tree has no route-change focus management; page main elements use tabIndex={-1}.",
+      "component": "App routes"
+    },
+    {
+      "rule": "KEYBOARD-FOCUS-003",
+      "wcag": "2.4.3 A",
+      "severity": "moderate",
+      "confidence": "high",
+      "location": "src/components/ToolsGrid.tsx:108-126",
+      "summary": "Changing search, category, sort, or advanced filters replaces the whole grid, including the focused control, with a skeleton and does not restore focus.",
+      "fix": "Keep filter controls mounted while results load and mark the results region busy; if controls must be replaced, restore focus after rendering.",
+      "evidence": "The filter-dependent effect sets isLoading, then the component returns only ToolsGridSkeleton.",
+      "component": "ToolsGrid"
+    },
+    {
+      "rule": "KEYBOARD-FOCUS-004",
+      "wcag": "2.4.3 A",
+      "severity": "moderate",
+      "confidence": "high",
+      "location": "src/pages/BrowseTools.tsx:263-291,328",
+      "summary": "Removing a filter or clearing all removes the focused button without moving focus to a surviving control.",
+      "fix": "After chip removal, focus the corresponding persistent filter control; after clearing all, focus the search input or results heading.",
+      "evidence": "Filter-chip and Clear all handlers clear state that conditionally removes their focused buttons.",
+      "component": "BrowseTools filters"
+    },
+    {
+      "rule": "KEYBOARD-SCROLL-001",
+      "wcag": "2.1.1 A",
+      "severity": "moderate",
+      "confidence": "high",
+      "location": "src/components/ToolComparison.tsx:33; src/pages/ToolComparison.tsx:123",
+      "summary": "The horizontally overflowing comparison regions are not focusable, preventing keyboard-only users from scrolling across comparison content.",
+      "fix": "Make each scroll container focusable with tabIndex={0} and give the significant comparison region a concise accessible name.",
+      "evidence": "Both comparison views use <div className=\"overflow-x-auto\"> without tabIndex.",
+      "component": "Tool comparison"
+    },
+    {
+      "rule": "KEYBOARD-NAME-001",
+      "wcag": "4.1.2 A",
+      "severity": "moderate",
+      "confidence": "high",
+      "location": "src/components/ToolFilters.tsx:75-80",
+      "summary": "The category-filter removal button has only an X icon and no accessible name, leaving keyboard and screen-reader users unable to identify its action.",
+      "fix": "Add visible or screen-reader-only text such as “Remove category filter” and treat the X icon as decorative.",
+      "evidence": "<button onClick={() => updateCategory('')}><X ... /></button>",
+      "component": "ToolFilters"
+    },
+    {
+      "rule": "KEYBOARD-NAME-002",
+      "wcag": "4.1.2 A",
+      "severity": "moderate",
+      "confidence": "high",
+      "location": "src/components/UserReviews.tsx:186-195",
+      "summary": "The five rating buttons expose neither their rating value nor selected state, so keyboard and screen-reader users encounter indistinguishable controls.",
+      "fix": "Use a fieldset with a legend and labeled native radio inputs for the five ratings, or provide each button a rating name and pressed state.",
+      "evidence": "Each rating button contains only a Star icon and does not set an accessible name or state.",
+      "component": "UserReviews rating"
+    }
+  ],
+  "passed": [
+    "The scoped pages provide a #main-content target on a main element with tabIndex={-1}; the skip link has a visible focus style.",
+    "BrowseTools search, filter, and view controls use native inputs, buttons, and selects; view toggles expose aria-pressed."
+  ],
+  "notes": [
+    "Static source review only; no live-browser Tab/Shift+Tab sequence was run.",
+    "Findings were recorded before remediation in this session. Source changes now address them, but browser verification remains unavailable because project dependencies are not installed."
+  ]
+}

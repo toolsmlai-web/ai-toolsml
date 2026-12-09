@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { Tool, getSchemaPrice } from '@/data/tools';
+import { Tool } from '@/data/tools';
 
 interface ItemListSchemaProps {
   items: Tool[];
@@ -41,27 +41,10 @@ const ItemListSchema = ({
         "applicationCategory": "AI Tool",
         "applicationSubCategory": tool.category,
         "operatingSystem": "Web",
-        "offers": {
-          "@type": "Offer",
-          "price": getSchemaPrice(tool),
-          "priceCurrency": tool.priceInfo?.currency || "USD",
-          "availability": "https://schema.org/InStock",
-          "priceValidUntil": new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0],
-          ...(tool.priceInfo?.priceDescription && { "description": tool.priceInfo.priceDescription })
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": tool.rating.toFixed(1),
-          "reviewCount": tool.reviewCount.toString(),
-          "bestRating": "5",
-          "worstRating": "1"
-        },
         "author": {
           "@type": "Organization",
           "name": tool.company
         },
-        "datePublished": `${tool.founded}-01-01`,
-        "image": `${baseUrl}/og-image.jpg`,
         "keywords": tool.tags.join(", ")
       }
     }))

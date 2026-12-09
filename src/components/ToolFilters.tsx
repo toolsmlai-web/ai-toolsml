@@ -17,8 +17,6 @@ const categories = [
 
 const sortOptions: { label: string; value: SortOption }[] = [
   { label: 'Name A-Z', value: 'name' },
-  { label: 'Highest Rated', value: 'rating' },
-  { label: 'Most Popular', value: 'popularity' },
   { label: 'Category', value: 'category' },
   { label: 'Pricing', value: 'pricing' },
 ];
@@ -75,10 +73,12 @@ const ToolFilters = () => {
             <Badge variant="secondary" className="gap-1">
               {categories.find(c => c.value === category)?.label || category}
               <button
+                type="button"
+                aria-label="Remove category filter"
                 onClick={() => updateCategory('')}
                 className="ml-1 hover:text-destructive"
               >
-                <X className="w-3 h-3" />
+                <X aria-hidden="true" className="w-3 h-3" />
               </button>
             </Badge>
           )}

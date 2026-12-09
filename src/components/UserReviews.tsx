@@ -23,7 +23,6 @@ interface Review {
   cons: string[];
   helpfulVotes: number;
   createdAt: Date;
-  verified: boolean;
 }
 
 interface UserReviewsProps {
@@ -131,7 +130,6 @@ const UserReviews = ({ toolId }: UserReviewsProps) => {
           content: formData.content,
           pros: formData.pros.split(',').map(p => p.trim()).filter(Boolean),
           cons: formData.cons.split(',').map(c => c.trim()).filter(Boolean),
-          verified: false,
         };
 
         saveReview(review);
@@ -186,15 +184,17 @@ const UserReviews = ({ toolId }: UserReviewsProps) => {
 
         <div>
           <Label>Rating</Label>
-          <div className="flex gap-1 mt-1">
+          <div className="flex gap-1 mt-1" role="group" aria-label="Your rating">
             {[1, 2, 3, 4, 5].map((star) => (
               <button
                 key={star}
                 type="button"
                 onClick={() => setFormData(prev => ({ ...prev, rating: star }))}
                 className="p-1"
+                aria-label={`${star} star${star === 1 ? '' : 's'}`}
+                aria-pressed={star === formData.rating}
               >
-                <Star 
+                <Star aria-hidden="true"
                   className={`w-6 h-6 ${
                     star <= formData.rating 
                       ? 'fill-yellow-400 text-yellow-400' 
@@ -267,7 +267,7 @@ const UserReviews = ({ toolId }: UserReviewsProps) => {
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2">
             <MessageSquare className="w-5 h-5" />
-            User Reviews ({reviews.length})
+            My Reviews ({reviews.length})
           </CardTitle>
           <Dialog open={showReviewForm} onOpenChange={setShowReviewForm}>
             <DialogTrigger asChild>
@@ -284,6 +284,9 @@ const UserReviews = ({ toolId }: UserReviewsProps) => {
             </DialogContent>
           </Dialog>
         </div>
+        <p className="text-sm text-muted-foreground mt-3">
+          Reviews are saved in this browser and are not shared with other visitors.
+        </p>
         
         {reviews.length > 0 && (
           <div className="flex items-center gap-4 text-sm text-muted-foreground">
@@ -319,11 +322,6 @@ const UserReviews = ({ toolId }: UserReviewsProps) => {
                         <Badge variant="outline" className="text-xs">
                           {review.userRole}
                         </Badge>
-                        {review.verified && (
-                          <Badge variant="secondary" className="text-xs">
-                            Verified
-                          </Badge>
-                        )}
                       </div>
                       
                       <div className="flex items-center gap-2 mb-3">

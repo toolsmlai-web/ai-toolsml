@@ -1,8 +1,14 @@
+import { getPopulatedCategories } from "@/lib/category-presentation";
+import { tools } from "@/data/tools";
+
 const stats = [
-  { number: "1000+", label: "AI Tools Listed" },
-  { number: "50K+", label: "Monthly Users" },
-  { number: "25+", label: "Categories" },
-  { number: "99%", label: "User Satisfaction" }
+  { number: tools.length, label: "AI Tools Listed" },
+  { number: getPopulatedCategories().length, label: "Active Categories" },
+  {
+    number: tools.filter((tool) => tool.pricing === "Free" || tool.pricing === "Freemium").length,
+    label: "Free or Freemium Tools",
+  },
+  { number: new Set(tools.flatMap((tool) => tool.tags)).size, label: "Searchable Tags" },
 ];
 
 const StatsSection = () => {
@@ -11,10 +17,10 @@ const StatsSection = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="animate-slide-up">
           <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-            Trusted by Professionals Worldwide
+            The Directory at a Glance
           </h2>
-          <p className="text-xl text-white/90 mb-16 max-w-2xl mx-auto">
-            Join thousands of professionals who discover and use the best AI tools through our platform
+          <p className="text-xl text-white mb-16 max-w-2xl mx-auto">
+            Explore the current directory and compare tools across features and pricing.
           </p>
         </div>
 

@@ -11,7 +11,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { tools as allTools } from "@/data/tools";
 import { 
   Home, FileText, Folder, Tag, Wrench, Users, BookOpen, 
-  HelpCircle, Shield, Mail, TrendingUp, Star, Clock, 
+  HelpCircle, Shield, Mail, TrendingUp, Clock,
   Grid3X3, ExternalLink
 } from "lucide-react";
 
@@ -55,7 +55,7 @@ const SiteMap = () => {
         name: categoryNames[id]?.name || id.charAt(0).toUpperCase() + id.slice(1),
         icon: categoryNames[id]?.icon || '🔧',
         count: data.count,
-        tools: data.tools.sort((a, b) => b.rating - a.rating)
+        tools: [...data.tools].sort((a, b) => a.title.localeCompare(b.title))
       }))
       .sort((a, b) => b.count - a.count);
   }, []);
@@ -77,15 +77,14 @@ const SiteMap = () => {
   const staticPages = [
     { name: "Home", path: "/", icon: Home, description: "Discover the best AI tools" },
     { name: "Browse All Tools", path: "/browse", icon: Grid3X3, description: "Complete tool directory" },
-    { name: "Compare Tools", path: "/compare", icon: TrendingUp, description: "Side-by-side comparisons" },
-    { name: "Favorites", path: "/favorites", icon: Star, description: "Your saved tools" },
+    { name: "Categories", path: "/categories", icon: Folder, description: "Browse active tool categories" },
     { name: "Submit a Tool", path: "/submit", icon: Wrench, description: "Submit your AI tool" },
   ];
 
   const resourcePages = [
     { name: "Blog", path: "/blog", icon: BookOpen, description: "AI news and articles" },
     { name: "Tutorials", path: "/tutorials", icon: FileText, description: "How-to guides" },
-    { name: "API Documentation", path: "/api-docs", icon: FileText, description: "Developer API" },
+    { name: "API Availability", path: "/api-docs", icon: FileText, description: "Check current API availability" },
     { name: "Changelog", path: "/changelog", icon: Clock, description: "Recent updates" },
   ];
 
@@ -104,13 +103,13 @@ const SiteMap = () => {
     <>
       <AdvancedSEO 
         title="Sitemap - Complete Index of AI Tools & Categories | ToolsML"
-        description={`Browse our complete sitemap with ${allTools.length}+ AI tools organized by ${categories.length} categories and ${tags.length}+ topics. Find every tool, category, and resource on ToolsML.`}
+        description={`Browse ${allTools.length} AI tools organized by ${categories.length} categories and ${tags.length} topics.`}
         pageType="homepage"
         url="/site-map"
       />
       <Header />
       
-      <main className="min-h-screen bg-background">
+      <main id="main-content" tabIndex={-1} className="min-h-screen bg-background">
         {/* Hero Section */}
         <section className="hero-gradient py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -122,8 +121,8 @@ const SiteMap = () => {
               Complete Site Map
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl">
-              Navigate our complete directory of {allTools.length}+ AI tools across {categories.length} categories 
-              and {tags.length}+ topics. Find exactly what you're looking for.
+              Navigate the directory of {allTools.length} AI tools across {categories.length} categories
+              and {tags.length} topics.
             </p>
             <div className="flex gap-4 mt-6">
               <Badge variant="secondary" className="text-sm px-3 py-1">
@@ -202,7 +201,6 @@ const SiteMap = () => {
                               {tool.title}
                             </p>
                             <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                              <span>★ {tool.rating}</span>
                               <Badge variant="outline" className="text-[10px] px-1 py-0">
                                 {tool.pricing}
                               </Badge>

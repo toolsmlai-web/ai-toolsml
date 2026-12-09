@@ -4,7 +4,7 @@ import ToolFilters from "./ToolFilters";
 import AdvancedFilters from "./AdvancedFilters";
 import ToolRecommendations from "./ToolRecommendations";
 import Pagination from "./Pagination";
-import { ToolsGridSkeleton } from "./LoadingStates";
+import { ToolCardSkeleton } from "./LoadingStates";
 import { useToast } from "@/hooks/use-toast";
 import { tools, searchTools, getAllTools } from "@/data/tools";
 import { useUrlState, PriceRange } from "@/hooks/useUrlState";
@@ -79,10 +79,6 @@ const ToolsGrid = () => {
     // Sort tools
     filtered.sort((a, b) => {
       switch (sort) {
-        case 'rating':
-          return b.rating - a.rating;
-        case 'popularity':
-          return b.reviewCount - a.reviewCount;
         case 'category':
           return a.category.localeCompare(b.category);
         case 'pricing':
@@ -126,10 +122,6 @@ const ToolsGrid = () => {
     window.open(website, '_blank');
   };
 
-  if (isLoading) {
-    return <ToolsGridSkeleton />;
-  }
-
   return (
     <section className="py-20 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -148,51 +140,58 @@ const ToolsGrid = () => {
         <ToolFilters />
         <AdvancedFilters />
 
-        {paginatedTools.length === 0 ? (
-          <div className="text-center py-20">
-            <div className="text-6xl mb-4">🔍</div>
-            <h3 className="text-2xl font-bold text-foreground mb-2">
-              No tools found
-            </h3>
-            <p className="text-muted-foreground">
-              Try adjusting your search or filters
-            </p>
-          </div>
-        ) : (
-          <>
+        <div aria-busy={isLoading}>
+          {isLoading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-              {paginatedTools.map((tool, index) => (
-                <div
-                  key={tool.id}
-                  className="animate-fade-in"
-                  style={{ animationDelay: `${index * 0.1}s` }}
-                >
-                  <ToolCard
-                    tool={tool}
-                    onVisit={() => handleVisitTool(tool.id, tool.title, tool.website)}
-                  />
-                </div>
+              {Array.from({ length: TOOLS_PER_PAGE }, (_, index) => (
+                <ToolCardSkeleton key={index} />
               ))}
             </div>
-
-            <Pagination
-              currentPage={page}
-              totalPages={totalPages}
-              onPageChange={updatePage}
-            />
-
-            {/* Show recommendations when no search/filter is active */}
-            {!search && !category && !priceRange && features.length === 0 && (
-              <div className="mt-16">
-                <ToolRecommendations
-                  showPersonalized={true}
-                  showTrending={true}
-                  showSimilar={false}
-                />
+          ) : paginatedTools.length === 0 ? (
+            <div className="text-center py-20">
+              <div className="text-6xl mb-4">🔍</div>
+              <h3 className="text-2xl font-bold text-foreground mb-2">
+                No tools found
+              </h3>
+              <p className="text-muted-foreground">
+                Try adjusting your search or filters
+              </p>
+            </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+                {paginatedTools.map((tool, index) => (
+                  <div
+                    key={tool.id}
+                    className="animate-fade-in"
+                    style={{ animationDelay: `${index * 0.1}s` }}
+                  >
+                    <ToolCard
+                      tool={tool}
+                      onVisit={() => handleVisitTool(tool.id, tool.title, tool.website)}
+                    />
+                  </div>
+                ))}
               </div>
-            )}
-          </>
-        )}
+
+              <Pagination
+                currentPage={page}
+                totalPages={totalPages}
+                onPageChange={updatePage}
+              />
+
+              {!search && !category && !priceRange && features.length === 0 && (
+                <div className="mt-16">
+                  <ToolRecommendations
+                    showPersonalized={true}
+                    showDirectoryTools={true}
+                    showSimilar={false}
+                  />
+                </div>
+              )}
+            </>
+          )}
+        </div>
       </div>
     </section>
   );

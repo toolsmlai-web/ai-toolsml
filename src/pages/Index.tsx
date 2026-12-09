@@ -15,19 +15,16 @@ import Footer from "@/components/Footer";
 import AdvancedSEO from "@/components/AdvancedSEO";
 import OrganizationSchema from "@/components/OrganizationSchema";
 import ItemListSchema from "@/components/ItemListSchema";
-import SitemapGenerator from "@/components/SitemapGenerator";
 import PerformanceOptimizer from "@/components/PerformanceOptimizer";
 import { CategoryLinks, PopularTags, QuickNavigation, ToolsByCategoryPreview, AllToolsLinksSection } from "@/components/InternalLinks";
 import HowItWorks from "@/components/HowItWorks";
 import AIToolCategories from "@/components/AIToolCategories";
 import PopularTools from "@/components/PopularTools";
 import WhyChooseUs from "@/components/WhyChooseUs";
-import AITrends from "@/components/AITrends";
 import FAQ, { generateFAQSchema } from "@/components/FAQ";
 import { tools } from "@/data/tools";
 import { homepageFAQs } from "@/data/homepage-faq";
-
-const currentYear = new Date().getFullYear();
+import { getPopulatedCategories } from "@/lib/category-presentation";
 
 const Index = () => {
   const { trackPageView } = usePrivacyAnalytics();
@@ -36,8 +33,6 @@ const Index = () => {
     trackPageView('home');
   }, [trackPageView]);
 
-  // Get top rated tools for ItemList schema
-  const topRatedTools = [...tools].sort((a, b) => b.rating - a.rating).slice(0, 10);
   const featuredTools = tools.slice(0, 8);
 
   // Generate popular tags for internal linking
@@ -51,8 +46,8 @@ const Index = () => {
   return (
     <>
       <AdvancedSEO 
-        title={`ToolsML: Best AI Tools ${currentYear} — Curated Directory`}
-        description="Find perfect AI tools from 1000+ options across 200+ categories. Compare features, pricing, and reviews. Updated weekly with latest AI innovations."
+        title="AI Tools Directory | ToolsML"
+        description={`Find and compare ${tools.length} AI tools across ${getPopulatedCategories().length} categories. Explore features, pricing, and use cases.`}
         pageType="homepage"
         url="/"
       />
@@ -69,26 +64,18 @@ const Index = () => {
       <OrganizationSchema />
       <ItemListSchema 
         items={featuredTools}
-        listName={`Featured AI Tools ${currentYear}`}
-        listDescription="Top-rated AI tools curated by ToolsML editorial team"
+        listName="AI Tools Directory"
+        listDescription="AI tools listed in the ToolsML directory"
         maxItems={8}
       />
-      <ItemListSchema 
-        items={topRatedTools}
-        listName="Highest Rated AI Tools"
-        listDescription="Best AI tools based on user ratings and reviews"
-        maxItems={10}
-      />
-      <SitemapGenerator />
       <Header />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <HowItWorks />
         <WhyChooseUs />
         <CategoriesGrid />
         <AIToolCategories />
         <PopularTools />
-        <AITrends />
         <RecentlyViewed />
         <FeaturedTools />
         <RecentlyAdded />

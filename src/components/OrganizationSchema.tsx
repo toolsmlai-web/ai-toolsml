@@ -18,7 +18,7 @@ const OrganizationSchema = () => {
       "height": "630"
     },
     "image": "https://toolsml.com/og-image.jpg",
-    "description": "Your trusted guide to discovering and comparing the best AI tools across 200+ categories. We curate, review, and update 1000+ AI solutions weekly.",
+    "description": "A directory for discovering and comparing AI tools by category, features, and pricing.",
     "slogan": "Discover, Compare, and Choose the Perfect AI Tools",
     "foundingDate": "2024",
     "founder": {
@@ -64,17 +64,6 @@ const OrganizationSchema = () => {
       "AI Marketing Tools",
       "AI Analytics"
     ],
-    "award": [
-      "Best AI Tools Directory 2024",
-      "Top Tech Resource Platform"
-    ],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "reviewCount": "2500",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
   };
 
   const websiteSchema = {
@@ -83,7 +72,7 @@ const OrganizationSchema = () => {
     "name": `ToolsML - Best AI Tools Directory ${new Date().getFullYear()}`,
     "alternateName": "ToolsML",
     "url": "https://toolsml.com",
-    "description": "Discover, compare, and find the perfect AI tools for your needs. 1000+ curated AI solutions across 200+ categories, updated weekly.",
+    "description": "Discover and compare AI tools by category, features, and pricing.",
     "inLanguage": "en-US",
     "copyrightYear": "2024",
     "copyrightHolder": {
@@ -95,7 +84,7 @@ const OrganizationSchema = () => {
         "@type": "SearchAction",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": "https://toolsml.com/?search={search_term_string}"
+          "urlTemplate": "https://toolsml.com/browse?q={search_term_string}"
         },
         "query-input": "required name=search_term_string"
       }

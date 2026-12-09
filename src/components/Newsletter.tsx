@@ -105,7 +105,7 @@ const Newsletter = () => {
             Stay Updated
           </h2>
           <p className="text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">
-            Get weekly updates on the latest AI tools and trends delivered to your inbox
+            Get updates on the latest AI tools and trends delivered to your inbox
           </p>
         </div>
 

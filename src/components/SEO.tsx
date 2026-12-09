@@ -50,7 +50,7 @@ const SEO = ({
         "@id": "https://toolsml.com/#website",
         "url": "https://toolsml.com",
         "name": "ToolsML",
-        "description": "Discover and compare the best AI tools with our human-curated directory",
+        "description": "Discover and compare AI tools by category, features, and pricing.",
         "publisher": {
           "@id": "https://toolsml.com/#organization"
         },
@@ -59,7 +59,7 @@ const SEO = ({
             "@type": "SearchAction",
             "target": {
               "@type": "EntryPoint",
-              "urlTemplate": "https://toolsml.com/search?q={search_term_string}"
+              "urlTemplate": "https://toolsml.com/browse?q={search_term_string}"
             },
             "query-input": "required name=search_term_string"
           }
@@ -85,7 +85,7 @@ const SEO = ({
           "@id": "https://toolsml.com/#/schema/logo/image/"
         },
         "sameAs": [],
-        "description": "Human-curated directory of AI tools with pricing, features, and reviews"
+        "description": "Directory of AI tools with pricing, features, and use cases."
       },
       {
         "@type": "CollectionPage",
